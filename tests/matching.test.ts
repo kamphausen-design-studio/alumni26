@@ -14,6 +14,7 @@ const me: Member = {
   email: 'du@example.org',
   organisationId: 'org-a',
   topics: ['soziale-gerechtigkeit', 'demokratie'],
+  strengths: [],
   place: potsdam,
   consents: [consent('matching'), consent('location')],
 };

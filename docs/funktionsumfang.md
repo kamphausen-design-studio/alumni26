@@ -26,7 +26,7 @@ Ein Mitglied stellt eine Frage, andere antworten. Fragen sind offen oder gelöst
 
 ### Treffen (`meetups`)
 
-Termine vor Ort und online mit Platzzahl. Mitglieder melden sich an und ab; ausgebuchte Termine nehmen keine Anmeldung an.
+Termine vor Ort und online mit Platzzahl, in den Formaten des Netzwerks: Regionaltreffen, Spieleabend, Jahrestreffen, kollegiale Fallberatung, Dialogabend. Mitglieder melden sich an und ab; ausgebuchte Termine nehmen keine Anmeldung an.
 
 ### Projektwerkstatt (`workshop`)
 
@@ -38,10 +38,20 @@ Ein Mitglied wählt Themen. Sie steuern den Finder und, nach Einwilligung, einen
 
 ### Profil und Datenschutz (immer vorhanden)
 
+- Steckbrief „Dabei helfe ich gern“ in eigenen Worten pflegen.
 - Einwilligungen je Zweck erteilen und widerrufen, mit Datum.
 - Vorschau „So sehen dich andere“.
 - Alle gespeicherten Daten anzeigen.
 - Konto und alle Daten löschen (im Prototyp ohne Wirkung).
+
+## Leitlinien für die Oberfläche
+
+Sie stammen aus den Rückmeldungen im Workshop und gelten für jeden Bereich.
+
+1. **Wenig Hürden, wenig Bürokratie.** Jede Handlung kommt mit so wenigen Angaben wie möglich aus. Pflichtfelder sind die Ausnahme.
+2. **Ohne Show-off.** Profile zeigen, wobei jemand hilft, nicht, was jemand erreicht hat. Es gibt keine Zähler für Kontakte, keine Abzeichen, keine Ranglisten von Personen.
+3. **Spielerisch.** Zueinanderfinden darf leicht sein, wie beim Finder.
+4. **Selbstverwaltung.** Mitglieder laden selbst ein, starten selbst Vorhaben und beantworten einander Fragen. Die Geschäftsstelle moderiert.
 
 ## Schnittstellen der Fachlogik
 
@@ -63,7 +73,7 @@ Alle Funktionen sind rein: Sie verändern ihre Eingaben nicht und greifen weder 
 | `hasConsent(member, purpose)` | Mitglied, Zweck | gilt aktuell eine Einwilligung? |
 | `grant(member, purpose, now)` | Mitglied, Zweck, Zeitstempel | Mitglied mit neuer Einwilligung |
 | `withdraw(member, purpose, now)` | Mitglied, Zweck, Zeitstempel | Mitglied mit widerrufener Einwilligung; der Nachweis bleibt |
-| `publicView(member)` | Mitglied | was andere sehen, oder `null`. Nie E-Mail-Adresse oder Koordinaten |
+| `publicView(member)` | Mitglied | was andere sehen (Name, Themen, Steckbrief, ggf. Ortsname), oder `null`. Nie E-Mail-Adresse oder Koordinaten, nie Zähler oder Ranglisten |
 | `exportMemberData(member, now)` | Mitglied, Zeitstempel | alle gespeicherten Daten als JSON |
 
 Zwecke: `directory` (Verzeichnis), `matching` (Abgleich), `location` (Ort), `newsletter`.

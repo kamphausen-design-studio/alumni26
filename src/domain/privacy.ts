@@ -26,6 +26,7 @@ export interface PublicMember {
   id: string;
   displayName: string;
   topics: string[];
+  strengths: string[];
   placeName?: string;
 }
 
@@ -34,10 +35,11 @@ export interface PublicMember {
  * Voreinstellung ist „nichts“ (Art. 25 DSGVO): ohne Einwilligung für das Verzeichnis
  * gibt es keinen Eintrag; der Ort erscheint nur als Ortsname und nur mit eigener Einwilligung.
  * E-Mail-Adresse und Koordinaten verlassen diese Funktion nie.
+ * Die Sicht enthält nur, was die Person selbst angegeben hat: keine Zähler, keine Ranglisten.
  */
 export function publicView(member: Member): PublicMember | null {
   if (!hasConsent(member, 'directory')) return null;
-  const view: PublicMember = { id: member.id, displayName: member.displayName, topics: [...member.topics] };
+  const view: PublicMember = { id: member.id, displayName: member.displayName, topics: [...member.topics], strengths: [...member.strengths] };
   if (member.place && hasConsent(member, 'location')) view.placeName = member.place.name;
   return view;
 }

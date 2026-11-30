@@ -215,3 +215,19 @@ body { margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .tile, .nav a { transition: background-color 0.12s, border-color 0.12s; }
 }
+
+/* Steckbrief */
+.profile-main { display: flex; flex-direction: column; gap: 12px; }
+.profile-main h2 { margin: 0; }
+.strengths { display: flex; flex-direction: column; gap: 8px; padding: 14px; margin-bottom: 8px;
+  background: var(--a26-surface); border: 1px solid var(--a26-border); border-radius: var(--a26-radius); }
+.strengths label { font-weight: 650; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { display: flex; align-items: center; gap: 2px; }
+.chip-x { font: inherit; line-height: 1; padding: 2px 6px; cursor: pointer; border: 0; border-radius: 999px;
+  background: transparent; color: var(--a26-muted); }
+.chip-x:hover { color: var(--a26-text); }
+.inline { display: flex; flex-wrap: wrap; gap: 8px; }
+.inline input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 6px 10px; border-radius: var(--a26-radius);
+  border: 1px solid var(--a26-border); background: var(--a26-background); color: var(--a26-text); }
+.inline input::placeholder { color: var(--a26-muted); }

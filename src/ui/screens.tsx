@@ -417,7 +417,7 @@ export function Topics({ member, setMember, t }: Ctx) {
 /* ---------- Profil und Datenschutz ---------- */
 
 const PURPOSES: Array<{ purpose: Purpose; label: string; text: string }> = [
-  { purpose: 'directory', label: 'Im Verzeichnis erscheinen', text: 'Andere sehen deinen Anzeigenamen und deine Themen. Ohne Haken bist du für andere unsichtbar.' },
+  { purpose: 'directory', label: 'Im Verzeichnis erscheinen', text: 'Andere sehen deinen Anzeigenamen, deine Themen und deinen Steckbrief. Ohne Haken bist du für andere unsichtbar.' },
   { purpose: 'matching', label: 'Finder: Vorschläge erhalten', text: 'Deine Themen werden mit Gesuchen und Angeboten abgeglichen. Der Abgleich läuft automatisch, entschieden wird nichts ohne dich.' },
   { purpose: 'location', label: 'Meinen Ort verwenden', text: 'Dein Ort dient dazu, Entfernungen zu berechnen. Andere sehen höchstens den Ortsnamen, nie eine Adresse.' },
   { purpose: 'newsletter', label: 'Newsletter per E-Mail', text: 'Höchstens einmal im Monat, nur zu deinen Themen. Jederzeit abbestellbar.' },
@@ -426,13 +426,55 @@ const PURPOSES: Array<{ purpose: Purpose; label: string; text: string }> = [
 export function Profile({ member, setMember }: Ctx) {
   const [showExport, setShowExport] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [strength, setStrength] = useState('');
+  const addStrength = (e: FormEvent) => {
+    e.preventDefault();
+    const value = strength.trim();
+    if (!value || member.strengths.includes(value)) return;
+    setMember({ ...member, strengths: [...member.strengths, value] });
+    setStrength('');
+  };
   const view = publicView(member);
   const now = () => new Date().toISOString();
 
   return (
     <Page title="Profil und Datenschutz" lead="Alles ist zunächst aus. Du schaltest ein, was du möchtest, und kannst es jederzeit wieder ausschalten.">
       <div className="profile">
-        <section>
+        <section className="profile-main">
+          <h2>Mein Steckbrief</h2>
+          <form className="strengths" onSubmit={addStrength}>
+            <label htmlFor="profile-strength">Dabei helfe ich gern</label>
+            <p className="muted small">In deinen Worten. Es gibt keine Punkte, keine Abzeichen und keine Ranglisten.</p>
+            <ul className="chips">
+              {member.strengths.map((s) => (
+                <li key={s}>
+                  <span className="chip">{s}</span>
+                  <button
+                    type="button"
+                    className="chip-x"
+                    aria-label={`${s} entfernen`}
+                    onClick={() => setMember({ ...member, strengths: member.strengths.filter((x) => x !== s) })}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className="inline">
+              <input
+                id="profile-strength"
+                type="text"
+                value={strength}
+                maxLength={60}
+                onChange={(e) => setStrength(e.target.value)}
+                placeholder="Zum Beispiel: Vereinsrecht, Moderation"
+              />
+              <button type="submit" className="btn small">
+                Hinzufügen
+              </button>
+            </div>
+          </form>
+
           <h2>Meine Einwilligungen</h2>
           <ul className="consents">
             {PURPOSES.map(({ purpose, label, text }) => {
@@ -470,6 +512,7 @@ export function Profile({ member, setMember }: Ctx) {
               <>
                 <p className="card-title">{view.displayName}</p>
                 <p>{view.topics.map((id) => topicLabels[id]).join(', ') || 'Keine Themen gewählt'}</p>
+                {view.strengths.length > 0 && <p>Hilft gern bei: {view.strengths.join(', ')}</p>}
                 <p className="muted">{view.placeName ? `Ort: ${view.placeName}` : 'Ort nicht sichtbar'}</p>
               </>
             ) : (

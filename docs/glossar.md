@@ -21,6 +21,7 @@ Eigennamen von Organisationen, Programmen oder Veranstaltungsreihen stehen weder
 | Möglichkeit | `opportunity` | Ein Eintrag im Möglichkeiten-Radar: Fortbildung, Förderung, Ausschreibung | Vorschlag |
 | Ring | `ring` (`own`, `partner`, `third`) | Herkunft einer Möglichkeit: eigene Organisation, Partner, Dritte | Vorschlag |
 | Partner | `partnerIds` | Eine andere Organisation, deren Möglichkeiten im mittleren Ring erscheinen | Vorschlag |
+| Steckbrief | `strengths` | Was ein Mitglied in eigenen Worten über sich angibt: wobei es gern hilft. Im Workshop „digitales Freundebuch“ genannt | Vorschlag |
 | Hilfe-Ruf | `helpCall` | Eine Frage eines Mitglieds an das Netzwerk | Vorschlag |
 | Einwilligung | `consent` | Zustimmung eines Mitglieds zu genau einem Zweck, jederzeit widerrufbar | Vorschlag |
 | Zweck | `purpose` | Wofür Daten verwendet werden: Verzeichnis, Abgleich, Ort, Newsletter | Vorschlag |

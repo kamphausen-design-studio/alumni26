@@ -30,10 +30,13 @@ Jedes Feld mit Personenbezug steht hier, bevor es im Code erscheint. Löschfrist
 | `email` | Anmeldung, Benachrichtigung | Nutzungsverhältnis; Newsletter nur mit Einwilligung | nur das Mitglied und die Verwaltung der Instanz | mit dem Konto |
 | `organisationId` | Zuordnung zur Organisation | Nutzungsverhältnis | Verwaltung | mit dem Konto |
 | `topics` | Abgleich, Auswahl von Nachrichten | Einwilligung „Abgleich“ und „Verzeichnis“ | andere Mitglieder, nur mit Einwilligung „Verzeichnis“ | mit dem Konto oder bei Abwahl |
+| `strengths` (Steckbrief: „Dabei helfe ich gern“, freie Angaben) | Andere finden die passende Ansprechperson | Einwilligung „Verzeichnis“ | andere Mitglieder, nur mit Einwilligung | mit dem Konto oder beim Entfernen |
 | `place` (Ortsname, Koordinaten des Ortes) | Entfernung im Finder | Einwilligung „Ort“ | andere sehen höchstens den Ortsnamen; Koordinaten nie | bei Widerruf sofort |
 | `consents` | Nachweis der Einwilligungen | rechtliche Verpflichtung zum Nachweis | nur das Mitglied und die Verwaltung | Frist nach Kontolöschung, von der Organisation festzulegen |
 | Antworten im Finder | Bereits Beantwortetes nicht erneut zeigen; bei „Match“ die andere Person informieren | Einwilligung „Abgleich“ | „Match“: beide Beteiligten; „Kein Match“: niemand | bei Widerruf oder mit dem Konto |
 | Anmeldungen zu Treffen | Platzvergabe | Nutzungsverhältnis | einladende Person, Verwaltung | nach dem Termin, Frist festzulegen |
+
+Der Steckbrief ist ein Freitextfeld. Die Oberfläche weist darauf hin, dort nichts über Gesundheit, Religion, politische Haltung oder andere besonders geschützte Angaben (Art. 9) und nichts über Dritte einzutragen; dieser Hinweis fehlt im Prototyp noch.
 
 Als Ort wird der Ortsname mit den Koordinaten der Ortsmitte gespeichert, keine Anschrift und kein Gerätestandort.
 

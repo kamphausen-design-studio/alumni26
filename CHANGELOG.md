@@ -1,5 +1,11 @@
 # Änderungen
 
+## Unveröffentlicht
+
+- Steckbrief „Dabei helfe ich gern“ im Profil, sichtbar nur mit Einwilligung für das Verzeichnis
+- Treffen um die Formate kollegiale Fallberatung und Dialogabend ergänzt
+- Leitlinien für die Oberfläche aus der Resonanzrunde des Workshops festgehalten
+
 ## 0.1.0 (30. November 2026)
 
 - Erster Klick-Prototyp mit sieben Bereichen: Finder, Möglichkeiten-Radar, Hilfe-Ruf, Treffen, Projektwerkstatt, Themen, Profil und Datenschutz

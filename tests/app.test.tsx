@@ -59,4 +59,13 @@ describe('Klick-Prototyp', () => {
     const preview = screen.getByRole('region', { name: /So sehen dich andere/ });
     expect(preview).not.toHaveTextContent('example.org');
   });
+
+  it('übernimmt eine neue Stärke aus dem Steckbrief in die Vorschau', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(nav().getByRole('link', { name: /Profil/ }));
+    await user.type(screen.getByLabelText(/Dabei helfe ich gern/), 'Satzungen lesen');
+    await user.click(screen.getByRole('button', { name: 'Hinzufügen' }));
+    expect(screen.getByRole('region', { name: /So sehen dich andere/ })).toHaveTextContent('Satzungen lesen');
+  });
 });

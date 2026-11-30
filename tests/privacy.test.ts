@@ -8,6 +8,7 @@ const base: Member = {
   email: 'anna@example.org',
   organisationId: 'org-a',
   topics: ['demokratie'],
+  strengths: ['Moderation'],
   place: { name: 'Berlin', lat: 52.52, lon: 13.405 },
   consents: [],
 };
@@ -48,14 +49,19 @@ describe('publicView – was andere sehen', () => {
     expect(publicView(base)).toBeNull();
   });
 
-  it('zeigt mit „directory“ Name und Themen, aber keinen Ort', () => {
+  it('zeigt mit „directory“ Name, Themen und Stärken, aber keinen Ort', () => {
     const view = publicView(grant(base, 'directory', '2026-11-30T09:00:00Z'));
-    expect(view).toEqual({ id: 'm1', displayName: 'Anna', topics: ['demokratie'] });
+    expect(view).toEqual({ id: 'm1', displayName: 'Anna', topics: ['demokratie'], strengths: ['Moderation'] });
   });
 
   it('zeigt den Ort nur als Ortsnamen und nur mit „location“', () => {
     const m = grant(grant(base, 'directory', '2026-11-30T09:00:00Z'), 'location', '2026-11-30T09:00:00Z');
-    expect(publicView(m)).toEqual({ id: 'm1', displayName: 'Anna', topics: ['demokratie'], placeName: 'Berlin' });
+    expect(publicView(m)).toEqual({ id: 'm1', displayName: 'Anna', topics: ['demokratie'], strengths: ['Moderation'], placeName: 'Berlin' });
+  });
+
+  it('zeigt nur, was die Person selbst über sich schreibt: keine Zähler, keine Ranglisten', () => {
+    const view = publicView(grant(base, 'directory', '2026-11-30T09:00:00Z'))!;
+    expect(Object.keys(view).sort()).toEqual(['displayName', 'id', 'strengths', 'topics']);
   });
 
   it('gibt niemals E-Mail-Adresse oder Koordinaten heraus', () => {

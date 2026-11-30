@@ -28,6 +28,8 @@ export interface Member {
   email: string;
   organisationId: string;
   topics: string[];
+  /** Steckbrief: wobei die Person gern hilft, in eigenen Worten */
+  strengths: string[];
   place?: Place;
   consents: Consent[];
 }

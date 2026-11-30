@@ -26,6 +26,7 @@ export const me: Member = {
   email: 'du@example.org',
   organisationId: 'org-a',
   topics: ['soziale-gerechtigkeit', 'demokratie', 'ehrenamt'],
+  strengths: ['Moderation', 'Förderanträge schreiben'],
   place: POTSDAM,
   consents: [
     { purpose: 'directory', grantedAt: '2026-11-12T16:00:00Z' },
@@ -132,7 +133,7 @@ export const helpCalls: HelpCall[] = [
 export interface Meetup {
   id: string;
   title: string;
-  kind: 'Regionaltreffen' | 'Spieleabend' | 'Online' | 'Jahrestreffen';
+  kind: 'Regionaltreffen' | 'Spieleabend' | 'Online' | 'Jahrestreffen' | 'Fallberatung' | 'Dialogabend';
   date: string;
   place: string;
   host: string;
@@ -144,6 +145,8 @@ export const meetups: Meetup[] = [
   { id: 't1', title: 'Offener Abend im Raum Berlin', kind: 'Regionaltreffen', date: '2027-01-21', place: 'Berlin', host: 'Anna', seats: 20, taken: 11 },
   { id: 't2', title: 'Spieleabend', kind: 'Spieleabend', date: '2027-02-05', place: 'Köln', host: 'Ifeoma', seats: 12, taken: 12 },
   { id: 't3', title: 'Austausch: Engagement neben dem Beruf', kind: 'Online', date: '2027-02-17', place: 'Videokonferenz', host: 'Jonas', seats: 40, taken: 9 },
+  { id: 't5', title: 'Kollegiale Fallberatung: ein Anliegen, sechs Köpfe', kind: 'Fallberatung', date: '2027-03-03', place: 'Videokonferenz', host: 'Marta', seats: 7, taken: 4 },
+  { id: 't6', title: 'Ich erklär dir was: zwei Runden, zwei Fachgebiete, danach Projektideen', kind: 'Dialogabend', date: '2027-03-18', place: 'Leipzig', host: 'Tomasz', seats: 16, taken: 6 },
   { id: 't4', title: 'Jahrestreffen aller Jahrgänge', kind: 'Jahrestreffen', date: '2027-06-12', place: 'Hamburg', host: 'Geschäftsstelle', seats: 150, taken: 64 },
 ];
 
