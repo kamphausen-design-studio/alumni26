@@ -1,0 +1,48 @@
+import type { Consent, Member, Purpose } from './types';
+
+/** Gilt für diesen Zweck aktuell eine Einwilligung? */
+export function hasConsent(member: Member, purpose: Purpose): boolean {
+  return member.consents.some((c) => c.purpose === purpose && !c.withdrawnAt);
+}
+
+/** Erteilt eine Einwilligung. Frühere Einträge bleiben als Nachweis erhalten. */
+export function grant(member: Member, purpose: Purpose, now: string): Member {
+  if (hasConsent(member, purpose)) return member;
+  const consent: Consent = { purpose, grantedAt: now };
+  return { ...member, consents: [...member.consents, consent] };
+}
+
+/** Widerruft eine Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO). */
+export function withdraw(member: Member, purpose: Purpose, now: string): Member {
+  return {
+    ...member,
+    consents: member.consents.map((c) =>
+      c.purpose === purpose && !c.withdrawnAt ? { ...c, withdrawnAt: now } : c,
+    ),
+  };
+}
+
+export interface PublicMember {
+  id: string;
+  displayName: string;
+  topics: string[];
+  placeName?: string;
+}
+
+/**
+ * Was andere Mitglieder von einer Person sehen.
+ * Voreinstellung ist „nichts“ (Art. 25 DSGVO): ohne Einwilligung für das Verzeichnis
+ * gibt es keinen Eintrag; der Ort erscheint nur als Ortsname und nur mit eigener Einwilligung.
+ * E-Mail-Adresse und Koordinaten verlassen diese Funktion nie.
+ */
+export function publicView(member: Member): PublicMember | null {
+  if (!hasConsent(member, 'directory')) return null;
+  const view: PublicMember = { id: member.id, displayName: member.displayName, topics: [...member.topics] };
+  if (member.place && hasConsent(member, 'location')) view.placeName = member.place.name;
+  return view;
+}
+
+/** Vollständige Auskunft in maschinenlesbarer Form (Art. 15 und 20 DSGVO). */
+export function exportMemberData(member: Member, now: string): string {
+  return JSON.stringify({ exportedAt: now, member }, null, 2);
+}

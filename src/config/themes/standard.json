@@ -1,0 +1,19 @@
+{
+  "id": "standard",
+  "name": "Standard (Tinte)",
+  "colors": {
+    "background": "#f6f7f9",
+    "surface": "#ffffff",
+    "text": "#141a2e",
+    "muted": "#525a70",
+    "accent": "#1f3fb0",
+    "onAccent": "#ffffff",
+    "highlight": "#f6ea6b",
+    "border": "#d5d9e2"
+  },
+  "font": {
+    "body": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "display": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  },
+  "radius": "12px"
+}

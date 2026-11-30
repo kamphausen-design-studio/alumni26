@@ -1,0 +1,19 @@
+{
+  "id": "nacht",
+  "name": "Nacht",
+  "colors": {
+    "background": "#14161c",
+    "surface": "#1f232d",
+    "text": "#eef0f5",
+    "muted": "#aab1c2",
+    "accent": "#ffc857",
+    "onAccent": "#1a1400",
+    "highlight": "#3a4563",
+    "border": "#3a4050"
+  },
+  "font": {
+    "body": "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
+    "display": "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+  },
+  "radius": "18px"
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "org-a",
+    "name": "Beispielstiftung",
+    "claim": "Ehemalige aus allen Programmen, ein Netzwerk",
+    "themeId": "standard",
+    "modules": ["finder", "radar", "help", "meetups", "workshop", "topics"],
+    "partnerIds": ["org-b"],
+    "terms": {
+      "member": { "one": "Alumna/Alumnus", "other": "Alumni" }
+    }
+  },
+  {
+    "id": "org-b",
+    "name": "Beispielverein e. V.",
+    "claim": "Ehrenamtlich getragen, regional verankert",
+    "themeId": "hafen",
+    "modules": ["finder", "help", "meetups"],
+    "partnerIds": ["org-a"],
+    "terms": {
+      "meetup": { "one": "Stammtisch", "other": "Stammtische" },
+      "request": { "one": "Aufruf", "other": "Aufrufe" }
+    }
+  },
+  {
+    "id": "org-c",
+    "name": "Beispielnetzwerk",
+    "claim": "Mehrere Organisationen, eine gemeinsame Instanz",
+    "themeId": "nacht",
+    "modules": ["finder", "radar", "meetups", "topics"],
+    "partnerIds": ["org-a", "org-b"],
+    "terms": {
+      "member": { "one": "Ehemalige:r", "other": "Ehemalige" }
+    }
+  }
+]

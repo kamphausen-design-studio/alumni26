@@ -1,0 +1,19 @@
+{
+  "id": "hafen",
+  "name": "Hafen",
+  "colors": {
+    "background": "#eef5f4",
+    "surface": "#ffffff",
+    "text": "#10302f",
+    "muted": "#44605e",
+    "accent": "#0b6b66",
+    "onAccent": "#ffffff",
+    "highlight": "#bfe6e0",
+    "border": "#c3d6d3"
+  },
+  "font": {
+    "body": "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif",
+    "display": "Georgia, 'Times New Roman', serif"
+  },
+  "radius": "4px"
+}
