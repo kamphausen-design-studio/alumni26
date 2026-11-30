@@ -1,0 +1,113 @@
+/**
+ * Fachliche Grundtypen von Alumni26.
+ * Die Bezeichner im Code sind englisch, die Begriffe für Menschen stehen in docs/glossar.md.
+ */
+export interface GeoPoint {
+  lat: number;
+  lon: number;
+}
+
+export interface Place extends GeoPoint {
+  name: string;
+}
+
+/** Zweck einer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Jeder Zweck wird einzeln erteilt und widerrufen. */
+export type Purpose = 'directory' | 'matching' | 'location' | 'newsletter';
+
+export interface Consent {
+  purpose: Purpose;
+  /** ISO-Zeitstempel der Erteilung */
+  grantedAt: string;
+  /** ISO-Zeitstempel des Widerrufs; fehlt, solange die Einwilligung gilt */
+  withdrawnAt?: string;
+}
+
+export interface Member {
+  id: string;
+  displayName: string;
+  email: string;
+  organisationId: string;
+  topics: string[];
+  place?: Place;
+  consents: Consent[];
+}
+
+export type RequestKind = 'request' | 'offer';
+
+/** Ein Gesuch („Ich suche“) oder Angebot („Ich biete“) im Finder. */
+export interface EngagementRequest {
+  id: string;
+  kind: RequestKind;
+  memberId: string;
+  memberName: string;
+  organisationName: string;
+  /** Was gesucht oder geboten wird, z. B. „Referent:in zu Generationengerechtigkeit“ */
+  headline: string;
+  description: string;
+  effort: string;
+  topics: string[];
+  online: boolean;
+  place?: Place;
+  radiusKm?: number;
+}
+
+export type Decision = 'interested' | 'pass';
+
+export type Ring = 'own' | 'partner' | 'third';
+
+/** Ein Eintrag im Möglichkeiten-Radar. */
+export interface Opportunity {
+  id: string;
+  title: string;
+  providerId: string;
+  providerName: string;
+  summary: string;
+  topics: string[];
+}
+
+export interface Theme {
+  id: string;
+  name: string;
+  colors: {
+    background: string;
+    surface: string;
+    text: string;
+    muted: string;
+    accent: string;
+    onAccent: string;
+    highlight: string;
+    border: string;
+  };
+  font: { body: string; display: string };
+  radius: string;
+}
+
+export type ModuleId = 'finder' | 'radar' | 'help' | 'meetups' | 'workshop' | 'topics';
+
+export type TermKey =
+  | 'member'
+  | 'organisation'
+  | 'program'
+  | 'project'
+  | 'event'
+  | 'meetup'
+  | 'request'
+  | 'offer'
+  | 'topic'
+  | 'network';
+
+export interface TermForms {
+  one: string;
+  other: string;
+}
+
+/** Konfiguration einer Instanz: eine Organisation, ihr Erscheinungsbild, ihre Begriffe, ihre Module. */
+export interface InstanceConfig {
+  id: string;
+  name: string;
+  claim: string;
+  themeId: string;
+  modules: ModuleId[];
+  partnerIds: string[];
+  terms: Partial<Record<TermKey, TermForms>>;
+}

@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest';
+import { exportMemberData, grant, hasConsent, publicView, withdraw } from '../src/domain/privacy';
+import type { Member } from '../src/domain/types';
+
+const base: Member = {
+  id: 'm1',
+  displayName: 'Anna',
+  email: 'anna@example.org',
+  organisationId: 'org-a',
+  topics: ['demokratie'],
+  place: { name: 'Berlin', lat: 52.52, lon: 13.405 },
+  consents: [],
+};
+
+describe('Einwilligungen', () => {
+  it('gelten erst nach Erteilung', () => {
+    expect(hasConsent(base, 'directory')).toBe(false);
+    expect(hasConsent(grant(base, 'directory', '2026-11-30T09:00:00Z'), 'directory')).toBe(true);
+  });
+
+  it('enden mit dem Widerruf, der Nachweis bleibt erhalten', () => {
+    const granted = grant(base, 'newsletter', '2026-11-30T09:00:00Z');
+    const withdrawn = withdraw(granted, 'newsletter', '2026-12-01T09:00:00Z');
+    expect(hasConsent(withdrawn, 'newsletter')).toBe(false);
+    expect(withdrawn.consents).toEqual([
+      { purpose: 'newsletter', grantedAt: '2026-11-30T09:00:00Z', withdrawnAt: '2026-12-01T09:00:00Z' },
+    ]);
+  });
+
+  it('lassen sich nach einem Widerruf neu erteilen', () => {
+    const again = grant(
+      withdraw(grant(base, 'matching', '2026-01-01T00:00:00Z'), 'matching', '2026-02-01T00:00:00Z'),
+      'matching',
+      '2026-03-01T00:00:00Z',
+    );
+    expect(hasConsent(again, 'matching')).toBe(true);
+    expect(again.consents).toHaveLength(2);
+  });
+
+  it('verändern das übergebene Objekt nicht', () => {
+    grant(base, 'directory', '2026-11-30T09:00:00Z');
+    expect(base.consents).toEqual([]);
+  });
+});
+
+describe('publicView – was andere sehen', () => {
+  it('zeigt ohne Einwilligung „directory“ gar nichts', () => {
+    expect(publicView(base)).toBeNull();
+  });
+
+  it('zeigt mit „directory“ Name und Themen, aber keinen Ort', () => {
+    const view = publicView(grant(base, 'directory', '2026-11-30T09:00:00Z'));
+    expect(view).toEqual({ id: 'm1', displayName: 'Anna', topics: ['demokratie'] });
+  });
+
+  it('zeigt den Ort nur als Ortsnamen und nur mit „location“', () => {
+    const m = grant(grant(base, 'directory', '2026-11-30T09:00:00Z'), 'location', '2026-11-30T09:00:00Z');
+    expect(publicView(m)).toEqual({ id: 'm1', displayName: 'Anna', topics: ['demokratie'], placeName: 'Berlin' });
+  });
+
+  it('gibt niemals E-Mail-Adresse oder Koordinaten heraus', () => {
+    const m = grant(grant(base, 'directory', '2026-11-30T09:00:00Z'), 'location', '2026-11-30T09:00:00Z');
+    const text = JSON.stringify(publicView(m));
+    expect(text).not.toContain('example.org');
+    expect(text).not.toContain('52.52');
+  });
+});
+
+describe('exportMemberData – Auskunft und Datenübertragbarkeit', () => {
+  it('enthält alle gespeicherten Angaben der Person in maschinenlesbarer Form', () => {
+    const m = grant(base, 'directory', '2026-11-30T09:00:00Z');
+    const parsed = JSON.parse(exportMemberData(m, '2026-11-30T10:00:00Z'));
+    expect(parsed.exportedAt).toBe('2026-11-30T10:00:00Z');
+    expect(parsed.member).toEqual(m);
+  });
+});
