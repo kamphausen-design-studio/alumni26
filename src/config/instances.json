@@ -4,7 +4,7 @@
     "name": "Beispielstiftung",
     "claim": "Ehemalige aus allen Programmen, ein Netzwerk",
     "themeId": "standard",
-    "modules": ["finder", "radar", "help", "meetups", "workshop", "topics"],
+    "modules": ["finder", "radar", "help", "meetups", "workshop", "topics", "partners"],
     "partnerIds": ["org-b"],
     "terms": {
       "member": { "one": "Alumna/Alumnus", "other": "Alumni" }
@@ -27,7 +27,7 @@
     "name": "Beispielnetzwerk",
     "claim": "Mehrere Organisationen, eine gemeinsame Instanz",
     "themeId": "nacht",
-    "modules": ["finder", "radar", "meetups", "topics"],
+    "modules": ["finder", "radar", "meetups", "topics", "partners"],
     "partnerIds": ["org-a", "org-b"],
     "terms": {
       "member": { "one": "Ehemalige:r", "other": "Ehemalige" }

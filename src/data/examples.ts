@@ -1,4 +1,4 @@
-import type { EngagementRequest, Member, Opportunity } from '../domain/types';
+import type { EngagementRequest, Member, Opportunity, Partnership } from '../domain/types';
 
 /**
  * Ausschließlich erfundene Beispieldaten. Im Repository liegen niemals echte Personendaten
@@ -164,5 +164,24 @@ export const workshopIdeas: WorkshopIdea[] = [
   { id: 'w2', title: 'Podcast mit Geschichten aus dem Netzwerk', stage: 'Idee', owner: 'Tomasz', need: 'Rückmeldung, ob es das braucht', supporters: 4 },
   { id: 'w3', title: 'Planspiel Kommunalpolitik', stage: 'In Umsetzung', owner: 'Deniz', need: 'Testgruppen im Frühjahr', supporters: 12 },
 ];
+
+/** Erfundene Adressen der Beispielinstanzen; `.example` ist für Beispiele reserviert. */
+export const instanceHosts: Record<string, string> = {
+  'org-a': 'beispielstiftung.example',
+  'org-b': 'beispielverein.example',
+  'org-c': 'beispielnetzwerk.example',
+};
+
+/** Bestehende Partnerschaften einer Beispielinstanz, abgeleitet aus `partnerIds` der Konfiguration. */
+export const examplePartners = (partnerIds: string[], nameOf: (id: string) => string): Partnership[] =>
+  partnerIds.map((id) => ({
+    id,
+    name: nameOf(id),
+    host: instanceHosts[id],
+    status: 'active',
+    scopes: ['opportunities'],
+    moderation: false,
+    token: { hint: '7q2x', issuedAt: '2026-11-12T16:00:00Z', expiresAt: '2027-02-10T16:00:00Z' },
+  }));
 
 export { BERLIN, HAMBURG, KOELN, LEIPZIG, POTSDAM };

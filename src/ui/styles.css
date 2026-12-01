@@ -110,6 +110,7 @@ body { margin: 0; }
 .state { font-weight: 700; color: var(--a26-muted); }
 .state.open { color: var(--a26-accent); }
 .stack { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.note > form, .stack > .inline { align-self: stretch; }
 
 /* Start */
 .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }

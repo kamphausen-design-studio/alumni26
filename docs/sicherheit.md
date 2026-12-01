@@ -12,6 +12,7 @@ Ziel: Es fließen keine Daten ab, und niemand greift unerlaubt zu. Sicherheit wi
 | Themes können nichts von außen nachladen | `validateTheme()` lehnt `url(…)`, `@import` und Adressen ab |
 | Keine echten Daten, keine Speicherung | Beispieldaten sind erfunden; der Prototyp hält alles nur im Arbeitsspeicher |
 | Eingaben werden nie als HTML eingesetzt | Regel in `AGENTS.md` |
+| Partnerinstanzen nur über https und öffentliche Domainnamen; Token werden nie gespeichert, nur ihre letzten vier Zeichen | `parsePartnerHost()`, `issueToken()`, `tests/federation.test.ts` |
 | Abhängigkeiten werden bei jedem Beitrag auf bekannte Lücken geprüft | `npm audit` in der automatischen Prüfung |
 
 **Bekannte Einschränkung:** Die Content-Security-Policy erlaubt eingebettete Skripte und Stile (`'unsafe-inline'`), damit sich der Prototyp als einzelne HTML-Datei weitergeben lässt. Für den Betrieb mit echten Daten entfällt das; die Richtlinie wird dann vom Server als Kopfzeile gesetzt.

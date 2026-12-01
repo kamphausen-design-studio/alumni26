@@ -84,7 +84,7 @@ export interface Theme {
   radius: string;
 }
 
-export type ModuleId = 'finder' | 'radar' | 'help' | 'meetups' | 'workshop' | 'topics';
+export type ModuleId = 'finder' | 'radar' | 'help' | 'meetups' | 'workshop' | 'topics' | 'partners';
 
 export type TermKey =
   | 'member'
@@ -112,4 +112,23 @@ export interface InstanceConfig {
   modules: ModuleId[];
   partnerIds: string[];
   terms: Partial<Record<TermKey, TermForms>>;
+}
+
+/** Bereiche, die eine Instanz für eine Partnerinstanz freigeben kann (siehe Entscheidung 0007). */
+export type Scope = 'opportunities' | 'projects' | 'meetups';
+
+/** Eine Partnerschaft mit einer anderen Instanz. Enthält keine Personendaten. */
+export interface Partnership {
+  id: string;
+  name: string;
+  /** Nur der Domainname; das Protokoll ist immer https */
+  host: string;
+  /** „invited“, bis die andere Seite bestätigt hat */
+  status: 'invited' | 'active';
+  /** Was diese Instanz für den Partner freigibt; Voreinstellung: nichts */
+  scopes: Scope[];
+  /** Einträge des Partners erscheinen erst nach Freigabe durch die Verwaltung */
+  moderation: boolean;
+  /** Das Token selbst wird nie gespeichert, nur seine letzten vier Zeichen zum Wiedererkennen */
+  token?: { hint: string; issuedAt: string; expiresAt: string; revokedAt?: string };
 }

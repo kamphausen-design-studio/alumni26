@@ -36,6 +36,17 @@ Vorhaben in drei Stufen: Idee, Team gesucht, in Umsetzung. Mitglieder schließen
 
 Ein Mitglied wählt Themen. Sie steuern den Finder und, nach Einwilligung, einen Newsletter nur zu diesen Themen.
 
+### Partnerinstanzen (`partners`, Verwaltung)
+
+Attrappe zum Vorschlag in Entscheidung 0007. Es wird nichts versendet.
+
+- Eine andere Instanz wird per Einladung eingetragen: Name und Adresse. Erlaubt sind nur https und öffentliche Domainnamen, keine internen Namen und keine IP-Adressen.
+- Eine eingeladene Instanz gibt nichts frei, bis die andere Seite bestätigt hat. Im Prototyp lässt sich die Bestätigung simulieren.
+- Je Partner einzeln freigeben: Möglichkeiten, Projekte, offene Treffen. Voreinstellung: nichts.
+- Moderation je Partner: Einträge des Partners erscheinen erst nach Prüfung. Voreinstellung: an.
+- Token erzeugen, erneuern und widerrufen. Ein Token gilt 90 Tage und wird nur einmal angezeigt; gespeichert werden nur seine letzten vier Zeichen.
+- Partnerschaft beenden.
+
 ### Profil und Datenschutz (immer vorhanden)
 
 - Steckbrief „Dabei helfe ich gern“ in eigenen Worten pflegen.
@@ -85,6 +96,18 @@ Zwecke: `directory` (Verzeichnis), `matching` (Abgleich), `location` (Ort), `new
 | `ringOf(opportunity, instance)` | Möglichkeit, Instanz | `'own'`, `'partner'` oder `'third'` |
 | `groupByRing(opportunities, instance)` | Möglichkeiten, Instanz | Möglichkeiten je Ring |
 
+### `src/domain/federation.ts` (Tests: `tests/federation.test.ts`)
+
+| Funktion | Eingabe | Ergebnis |
+|---|---|---|
+| `parsePartnerHost(address)` | eingegebene Adresse | `{ host }` oder `{ error }`; nur https, keine Zugangsdaten, keine internen Namen oder IP-Adressen |
+| `addPartner(partners, { name, address }, id)` | bisherige Partner, Eingabe, neue Kennung | `{ partners, errors }`; neue Partner sind eingeladen, geben nichts frei, Moderation an |
+| `confirmPartner(partner)` | Partner | Partner mit Status „bestätigt“ |
+| `issueToken(partner, token, now)` | Partner, neues Token, Zeitstempel | Partner mit Token-Angaben (nur die letzten vier Zeichen, Ablauf nach 90 Tagen); nur für bestätigte Partner |
+| `revokeToken(partner, now)` | Partner, Zeitstempel | Partner mit widerrufenem Token |
+| `tokenStatus(partner, now)` | Partner, Zeitstempel | `'none'`, `'valid'`, `'expired'` oder `'revoked'` |
+| `toggleScope(partner, scope)` | Partner, Bereich | Partner mit umgeschalteter Freigabe |
+
 ### `src/domain/theme.ts` (Tests: `tests/theme.test.ts`)
 
 | Funktion | Eingabe | Ergebnis |
@@ -107,7 +130,7 @@ Zwecke: `directory` (Verzeichnis), `matching` (Abgleich), `location` (Ort), `new
 | `tests/no-external-requests.test.ts` | Kein Quelltext enthält eine fremde Adresse; die Content-Security-Policy bleibt streng |
 | `tests/terms.test.ts` | Jeder Standardbegriff steht im Glossar; jede Instanz verweist auf ein vorhandenes Theme |
 | `tests/theme.test.ts` | Alle mitgelieferten Themes sind vollständig, kontrastreich und laden nichts von außen |
-| `tests/app.test.tsx` | Der Prototyp ist als solcher gekennzeichnet; Widerruf schaltet den Finder ab; die Vorschau zeigt keine E-Mail-Adresse |
+| `tests/app.test.tsx` | Der Prototyp ist als solcher gekennzeichnet; Widerruf schaltet den Finder ab; die Vorschau zeigt keine E-Mail-Adresse; ein neues Token ist nur einmal sichtbar |
 
 ## Noch nicht vorhanden
 

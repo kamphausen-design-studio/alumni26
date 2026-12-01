@@ -25,6 +25,9 @@ Eigennamen von Organisationen, Programmen oder Veranstaltungsreihen stehen weder
 | Hilfe-Ruf | `helpCall` | Eine Frage eines Mitglieds an das Netzwerk | Vorschlag |
 | Einwilligung | `consent` | Zustimmung eines Mitglieds zu genau einem Zweck, jederzeit widerrufbar | Vorschlag |
 | Zweck | `purpose` | Wofür Daten verwendet werden: Verzeichnis, Abgleich, Ort, Newsletter | Vorschlag |
+| Partnerinstanz | `Partnership` | Eine andere Instanz, mit der eine Instanz nach beidseitiger Bestätigung Einträge teilt (siehe Entscheidung 0007) | Vorschlag |
+| Freigabe | `scopes` | Was eine Instanz für eine Partnerinstanz freigibt: Möglichkeiten, Projekte, offene Treffen | Vorschlag |
+| Token | `token` | Geheimer Schlüssel, mit dem eine Partnerinstanz freigegebene Einträge abrufen darf. Läuft ab und ist widerrufbar | Vorschlag |
 | Modul | `module` | Ein Bereich der Software, der sich je Instanz ein- und ausschalten lässt | Vorschlag |
 | Theme | `theme` | Farben, Schriften und Rundungen einer Instanz | Vorschlag |
 

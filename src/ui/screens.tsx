@@ -9,8 +9,9 @@ import {
 } from '../data/examples';
 import { applyDecision, distanceKm, matchRequest, rankRequests } from '../domain/matching';
 import { exportMemberData, grant, hasConsent, publicView, withdraw } from '../domain/privacy';
+import { addPartner, confirmPartner, issueToken, revokeToken, tokenStatus, toggleScope } from '../domain/federation';
 import { groupByRing } from '../domain/radar';
-import type { Purpose, Ring } from '../domain/types';
+import type { Partnership, Purpose, Ring, Scope } from '../domain/types';
 import type { Ctx } from './App';
 
 const formatDate = (iso: string) =>
@@ -41,6 +42,7 @@ export function Start({ instance, t, nav, go, member, decisions }: Ctx) {
     treffen: `${meetups.length} Termine vor Ort und online`,
     werkstatt: `${workshopIdeas.length} Ideen suchen Mitstreiter:innen`,
     themen: 'Nachrichten nur zu dem, was dich interessiert',
+    partner: 'Verwaltung: mit welchen Instanzen ihr Einträge teilt',
     profil: 'Du bestimmst, was andere von dir sehen',
   };
   return (
@@ -409,6 +411,156 @@ export function Topics({ member, setMember, t }: Ctx) {
         >
           {allowed ? 'Newsletter abbestellen' : 'Newsletter bestellen'}
         </button>
+      </section>
+    </Page>
+  );
+}
+
+/* ---------- Partnerinstanzen (Verwaltung) ---------- */
+
+const newToken = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+
+const TOKEN_TEXT = { none: 'Kein Token', valid: 'Token gültig bis', expired: 'Token abgelaufen am', revoked: 'Token widerrufen' } as const;
+
+export function Partners({ t, partners, setPartners }: Ctx) {
+  const [name, setName] = useState('');
+  const [address, setAddress] = useState('');
+  const [errors, setErrors] = useState<string[]>([]);
+  // Ein neues Token lebt nur in diesem Zustand und verschwindet, sobald man die Seite verlässt.
+  const [shown, setShown] = useState<{ partnerId: string; token: string } | null>(null);
+  const now = () => new Date().toISOString();
+  const scopes: Array<{ scope: Scope; label: string }> = [
+    { scope: 'opportunities', label: 'Möglichkeiten im Radar' },
+    { scope: 'projects', label: t('project', 2) },
+    { scope: 'meetups', label: `Offene ${t('meetup', 2)}` },
+  ];
+  const update = (next: Partnership) => setPartners(partners.map((p) => (p.id === next.id ? next : p)));
+
+  const invite = (e: FormEvent) => {
+    e.preventDefault();
+    const result = addPartner(partners, { name, address }, crypto.randomUUID());
+    setErrors(result.errors);
+    if (result.errors.length > 0) return;
+    setPartners(result.partners);
+    setName('');
+    setAddress('');
+  };
+
+  return (
+    <Page
+      title="Partnerinstanzen"
+      lead={`Mit welchen Instanzen ihr Möglichkeiten, ${t('project', 2)} und ${t('meetup', 2)} teilt. Geteilt werden nur Einträge der ${t('organisation')}, keine Personendaten.`}
+    >
+      <p className="muted small">
+        Ansicht für die Verwaltung, im Prototyp für alle sichtbar. Es wird nichts versendet. Grundlage ist der Vorschlag
+        in Entscheidung 0007.
+      </p>
+      <ul className="cards">
+        {partners.map((p) => {
+          const status = tokenStatus(p, now());
+          return (
+            <li key={p.id} className="card" aria-label={p.name}>
+              <p className="card-meta">
+                <Chip>{p.status === 'active' ? 'bestätigt' : 'wartet auf Bestätigung'}</Chip> {p.host}
+              </p>
+              <p className="card-title">{p.name}</p>
+              {p.status === 'invited' ? (
+                <div className="stack">
+                  <p className="muted">Die andere Seite muss die Einladung bestätigen. Bis dahin wird nichts geteilt.</p>
+                  <button type="button" className="btn ghost small" onClick={() => update(confirmPartner(p))}>
+                    Bestätigung simulieren (Prototyp)
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <fieldset className="topics">
+                    <legend>Wir geben frei</legend>
+                    {scopes.map(({ scope, label }) => (
+                      <label key={scope} className="check">
+                        <input type="checkbox" checked={p.scopes.includes(scope)} onChange={() => update(toggleScope(p, scope))} />
+                        {label}
+                      </label>
+                    ))}
+                  </fieldset>
+                  <label className="check">
+                    <input type="checkbox" checked={p.moderation} onChange={() => update({ ...p, moderation: !p.moderation })} />
+                    Einträge dieses Partners erst nach unserer Prüfung zeigen
+                  </label>
+                  <p className="muted">
+                    {TOKEN_TEXT[status]}
+                    {status === 'valid' && ` ${new Date(p.token!.expiresAt).toLocaleDateString('de-DE')}`}
+                    {status === 'expired' && ` ${new Date(p.token!.expiresAt).toLocaleDateString('de-DE')}`}
+                    {p.token && ` · endet auf …${p.token.hint}`}
+                  </p>
+                  {shown?.partnerId === p.id && (
+                    <div className="note">
+                      <p>
+                        <strong>Neues Token, nur jetzt sichtbar.</strong> Gib es der Partnerinstanz auf sicherem Weg
+                        weiter. Gespeichert werden nur die letzten vier Zeichen.
+                      </p>
+                      <code data-testid="new-token">{shown.token}</code>
+                    </div>
+                  )}
+                  <div className="inline">
+                    <button
+                      type="button"
+                      className="btn small"
+                      onClick={() => {
+                        const token = newToken();
+                        update(issueToken(p, token, now()));
+                        setShown({ partnerId: p.id, token });
+                      }}
+                    >
+                      {p.token ? 'Neues Token erzeugen' : 'Token erzeugen'}
+                    </button>
+                    {status === 'valid' && (
+                      <button type="button" className="btn ghost small" onClick={() => update(revokeToken(p, now()))}>
+                        Token widerrufen
+                      </button>
+                    )}
+                  </div>
+                </>
+              )}
+              <div className="inline">
+                <button type="button" className="btn ghost small" onClick={() => setPartners(partners.filter((x) => x.id !== p.id))}>
+                  Partnerschaft beenden
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <section className="note">
+        <h2>Partnerinstanz einladen</h2>
+        <form className="stack" onSubmit={invite}>
+          <label htmlFor="partner-name">Name der Partnerinstanz</label>
+          <div className="inline">
+            <input id="partner-name" type="text" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
+          </div>
+          <label htmlFor="partner-address">Adresse</label>
+          <div className="inline">
+            <input
+              id="partner-address"
+              type="text"
+              value={address}
+              maxLength={200}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder="Zum Beispiel: alumni.beispielverein.example"
+            />
+          </div>
+          {errors.length > 0 && (
+            <ul role="alert" className="plain">
+              {errors.map((e) => (
+                <li key={e}>{e}</li>
+              ))}
+            </ul>
+          )}
+          <button type="submit" className="btn">
+            Einladen
+          </button>
+        </form>
+        <p className="muted small">Nur https und öffentliche Domainnamen. Neue Partner geben zunächst nichts frei.</p>
       </section>
     </Page>
   );

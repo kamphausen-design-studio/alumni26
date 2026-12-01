@@ -60,6 +60,33 @@ describe('Klick-Prototyp', () => {
     expect(preview).not.toHaveTextContent('example.org');
   });
 
+  it('lädt eine Partnerinstanz ein und zeigt ein neues Token nur einmal', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(nav().getByRole('link', { name: /Partnerinstanzen/ }));
+    await user.type(screen.getByLabelText('Name der Partnerinstanz'), 'Testverein');
+    await user.type(screen.getByLabelText('Adresse'), 'http://testverein.example');
+    await user.click(screen.getByRole('button', { name: 'Einladen' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/https/);
+
+    await user.clear(screen.getByLabelText('Adresse'));
+    await user.type(screen.getByLabelText('Adresse'), 'testverein.example');
+    await user.click(screen.getByRole('button', { name: 'Einladen' }));
+    const card = within(screen.getByRole('listitem', { name: 'Testverein' }));
+    expect(card.getByText(/wartet auf Bestätigung/)).toBeInTheDocument();
+    expect(card.queryByRole('button', { name: /Token erzeugen/ })).not.toBeInTheDocument();
+
+    await user.click(card.getByRole('button', { name: /Bestätigung simulieren/ }));
+    await user.click(card.getByRole('button', { name: /Token erzeugen/ }));
+    const token = card.getByTestId('new-token').textContent!;
+    expect(token).toMatch(/^[0-9a-f]{32}$/);
+
+    await user.click(nav().getByRole('link', { name: /Start/ }));
+    await user.click(nav().getByRole('link', { name: /Partnerinstanzen/ }));
+    expect(screen.queryByText(token)).not.toBeInTheDocument();
+    expect(within(screen.getByRole('listitem', { name: 'Testverein' })).getByText(new RegExp(`…${token.slice(-4)}`))).toBeInTheDocument();
+  });
+
   it('übernimmt eine neue Stärke aus dem Steckbrief in die Vorschau', async () => {
     const user = userEvent.setup();
     render(<App />);

@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { instances, themes } from '../config';
-import { me as initialMe } from '../data/examples';
+import { examplePartners, me as initialMe } from '../data/examples';
 import { enabledModules } from '../domain/instance';
 import { createTerms, type TermFn } from '../domain/terms';
 import { themeToCssVars } from '../domain/theme';
-import type { Decision, InstanceConfig, Member, ModuleId } from '../domain/types';
-import { Finder, Help, Meetups, Profile, Radar, Start, Topics, Workshop } from './screens';
+import type { Decision, InstanceConfig, Member, ModuleId, Partnership } from '../domain/types';
+import { Finder, Help, Meetups, Partners, Profile, Radar, Start, Topics, Workshop } from './screens';
 
-export type Route = 'start' | 'finder' | 'radar' | 'hilfe' | 'treffen' | 'werkstatt' | 'themen' | 'profil';
+export type Route = 'start' | 'finder' | 'radar' | 'hilfe' | 'treffen' | 'werkstatt' | 'themen' | 'partner' | 'profil';
 
 const MODULE_ROUTE: Record<ModuleId, Route> = {
   finder: 'finder',
@@ -16,6 +16,7 @@ const MODULE_ROUTE: Record<ModuleId, Route> = {
   meetups: 'treffen',
   workshop: 'werkstatt',
   topics: 'themen',
+  partners: 'partner',
 };
 
 export interface Ctx {
@@ -25,6 +26,8 @@ export interface Ctx {
   setMember: (m: Member) => void;
   decisions: Record<string, Decision>;
   setDecisions: (d: Record<string, Decision>) => void;
+  partners: Partnership[];
+  setPartners: (p: Partnership[]) => void;
   go: (r: Route) => void;
   nav: Array<{ route: Route; label: string }>;
 }
@@ -38,6 +41,11 @@ export function App() {
   const [route, setRoute] = useState<Route>(readRoute);
   const [member, setMember] = useState<Member>(initialMe);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
+  const [partnersByInstance, setPartnersByInstance] = useState<Record<string, Partnership[]>>({});
+  const partners =
+    partnersByInstance[instance.id] ??
+    examplePartners(instance.partnerIds, (id) => instances.find((i) => i.id === id)?.name ?? id);
+  const setPartners = (p: Partnership[]) => setPartnersByInstance({ ...partnersByInstance, [instance.id]: p });
 
   useEffect(() => {
     const onHash = () => setRoute(readRoute());
@@ -55,6 +63,7 @@ export function App() {
     meetups: t('meetup', 2),
     workshop: `${t('project')}werkstatt`,
     topics: t('topic', 2),
+    partners: 'Partnerinstanzen',
   };
   const nav: Ctx['nav'] = [
     { route: 'start', label: 'Start' },
@@ -68,7 +77,7 @@ export function App() {
     setRoute(r);
   };
 
-  const ctx: Ctx = { instance, t, member, setMember, decisions, setDecisions, go, nav };
+  const ctx: Ctx = { instance, t, member, setMember, decisions, setDecisions, partners, setPartners, go, nav };
 
   return (
     <div className="a26" style={themeToCssVars(theme) as CSSProperties}>
@@ -141,6 +150,7 @@ export function App() {
           {active === 'treffen' && <Meetups {...ctx} />}
           {active === 'werkstatt' && <Workshop {...ctx} />}
           {active === 'themen' && <Topics {...ctx} />}
+          {active === 'partner' && <Partners {...ctx} />}
           {active === 'profil' && <Profile {...ctx} />}
         </main>
       </div>

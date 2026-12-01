@@ -12,7 +12,7 @@ Alles, was eine Organisation festlegt, liegt in `src/config/`. Der übrige Code 
   "name": "Beispielstiftung",
   "claim": "Ehemalige aus allen Programmen, ein Netzwerk",
   "themeId": "standard",
-  "modules": ["finder", "radar", "help", "meetups", "workshop", "topics"],
+  "modules": ["finder", "radar", "help", "meetups", "workshop", "topics", "partners"],
   "partnerIds": ["org-b"],
   "terms": {
     "member": { "one": "Alumna/Alumnus", "other": "Alumni" }
@@ -24,7 +24,7 @@ Alles, was eine Organisation festlegt, liegt in `src/config/`. Der übrige Code 
 |---|---|
 | `name`, `claim` | Name und Leitsatz, erscheinen im Kopf |
 | `themeId` | welches Theme gilt |
-| `modules` | welche Bereiche eingeschaltet sind: `finder`, `radar`, `help`, `meetups`, `workshop`, `topics`. „Profil und Datenschutz“ ist immer da |
+| `modules` | welche Bereiche eingeschaltet sind: `finder`, `radar`, `help`, `meetups`, `workshop`, `topics`, `partners` (Verwaltung der Partnerinstanzen). „Profil und Datenschutz“ ist immer da |
 | `partnerIds` | Organisationen, deren Möglichkeiten im mittleren Ring des Radars erscheinen |
 | `terms` | Begriffe, die bei euch anders heißen, jeweils in Einzahl und Mehrzahl |
 

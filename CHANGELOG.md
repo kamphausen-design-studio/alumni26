@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Neues Modul „Partnerinstanzen“ als Attrappe für die Verwaltung: Partner einladen, Freigaben und Moderation je Partner, Token erzeugen und widerrufen (#9, Entscheidung 0007)
 - Wer die Einwilligung „Ort“ widerruft, dessen gespeicherter Ort wird sofort gelöscht (#1)
 - Steckbrief „Dabei helfe ich gern“ im Profil, sichtbar nur mit Einwilligung für das Verzeichnis
 - Treffen um die Formate kollegiale Fallberatung und Dialogabend ergänzt
