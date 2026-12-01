@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Das Beispielprofil startet ohne Einwilligungen und ohne Ort, passend zu „Alles ist zunächst aus“ (#3)
 - Kleinigkeiten behoben: „1 Vorschlag“ in der Einzahl, kein Radar-Punkt mehr auf der gestrichelten Linie, Scrollbalken der Bereichsleiste in Theme-Farben, Beispieldaten nur aus den drei Beispielorganisationen (#6)
 - Entwicklungsserver lädt nach Änderungen wieder automatisch neu; der Prototyp hat ein Favicon (#7)
 - GitHub-Aktionen der Prüfung und Veröffentlichung auf aktuelle Versionen gehoben, keine Warnung zu Node 20 mehr (#8)

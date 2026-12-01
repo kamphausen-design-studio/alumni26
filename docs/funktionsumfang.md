@@ -50,7 +50,7 @@ Attrappe zum Vorschlag in Entscheidung 0007. Es wird nichts versendet.
 ### Profil und Datenschutz (immer vorhanden)
 
 - Steckbrief „Dabei helfe ich gern“ in eigenen Worten pflegen.
-- Einwilligungen je Zweck erteilen und widerrufen, mit Datum.
+- Einwilligungen je Zweck erteilen und widerrufen, mit Datum. Das Beispielprofil im Prototyp startet ohne Einwilligungen und ohne Ort; beim Einschalten von „Ort“ trägt der Prototyp einen Beispielort ein.
 - Vorschau „So sehen dich andere“.
 - Alle gespeicherten Daten anzeigen.
 - Konto und alle Daten löschen (im Prototyp ohne Wirkung).

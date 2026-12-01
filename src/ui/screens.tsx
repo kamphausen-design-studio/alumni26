@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import {
   helpCalls as initialHelpCalls,
   meetups,
+  myExamplePlace,
   opportunities,
   requests,
   topicLabels,
@@ -36,7 +37,9 @@ const Chip = ({ children }: { children: ReactNode }) => <span className="chip">{
 export function Start({ instance, t, nav, go, member, decisions }: Ctx) {
   const open = rankRequests(requests, member, decisions).length;
   const hints: Record<string, string> = {
-    finder: `${open} passende ${t('request', open)} und ${t('offer', 2)} warten auf dich`,
+    finder: hasConsent(member, 'matching')
+      ? `${open} passende ${t('request', open)} und ${t('offer', 2)} warten auf dich`
+      : 'Ausgeschaltet, bis du es im Profil erlaubst',
     radar: `${opportunities.length} Möglichkeiten: eigene, von Partnern, von Dritten`,
     hilfe: 'Stell eine Frage ans Netzwerk oder hilf anderen weiter',
     treffen: `${meetups.length} Termine vor Ort und online`,
@@ -639,7 +642,11 @@ export function Profile({ member, setMember }: Ctx) {
                       id={`consent-${purpose}`}
                       type="checkbox"
                       checked={on}
-                      onChange={() => setMember((on ? withdraw : grant)(member, purpose, now()))}
+                      onChange={() => {
+                        const next = (on ? withdraw : grant)(member, purpose, now());
+                        // shortcut: der Prototyp trägt einen festen Beispielort ein; echt fragt hier ein Ortsfeld nach dem Ort
+                        setMember(!on && purpose === 'location' ? { ...next, place: myExamplePlace } : next);
+                      }}
                     />
                     {label}
                   </label>

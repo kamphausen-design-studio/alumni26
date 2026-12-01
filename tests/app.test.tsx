@@ -9,15 +9,40 @@ beforeEach(() => {
 
 const nav = () => within(screen.getByRole('navigation', { name: 'Bereiche' }));
 
+const allow = async (user: ReturnType<typeof userEvent.setup>, ...labels: RegExp[]) => {
+  await user.click(nav().getByRole('link', { name: /Profil/ }));
+  for (const label of labels) await user.click(screen.getByRole('checkbox', { name: label }));
+};
+
 describe('Klick-Prototyp', () => {
   it('kennzeichnet sich als Prototyp mit erfundenen Daten', () => {
     render(<App />);
     expect(screen.getByText(/erfundene Daten/i)).toBeInTheDocument();
   });
 
+  it('startet das Beispielprofil ohne Einwilligungen und ohne Ort: Alles ist zunächst aus', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(nav().getByRole('link', { name: /Profil/ }));
+    for (const box of screen.getAllByRole('checkbox')) expect(box).not.toBeChecked();
+    expect(screen.getByRole('region', { name: /So sehen dich andere/ })).toHaveTextContent(/nicht im Verzeichnis/);
+    await user.click(nav().getByRole('link', { name: /Finder/ }));
+    expect(screen.getByText(/Der Finder ist ausgeschaltet/)).toBeInTheDocument();
+  });
+
+  it('verwendet den Ort erst nach der Einwilligung „Ort“', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await allow(user, /Im Verzeichnis/, /Meinen Ort/);
+    expect(screen.getByRole('region', { name: /So sehen dich andere/ })).toHaveTextContent('Ort: Potsdam');
+    await user.click(screen.getByRole('checkbox', { name: /Meinen Ort/ }));
+    expect(screen.getByRole('region', { name: /So sehen dich andere/ })).toHaveTextContent('Ort nicht sichtbar');
+  });
+
   it('zeigt im Finder das am besten passende Gesuch und danach das nächste', async () => {
     const user = userEvent.setup();
     render(<App />);
+    await allow(user, /Finder/, /Meinen Ort/);
     await user.click(nav().getByRole('link', { name: /Finder/ }));
     expect(screen.getByRole('heading', { name: /Generationengerechtigkeit/ })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Ich bin interessiert/ }));
@@ -28,7 +53,7 @@ describe('Klick-Prototyp', () => {
   it('zeigt im Finder nichts mehr, sobald die Einwilligung widerrufen ist', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(nav().getByRole('link', { name: /Profil/ }));
+    await allow(user, /Finder/);
     await user.click(screen.getByRole('checkbox', { name: /Finder/ }));
     await user.click(nav().getByRole('link', { name: /Finder/ }));
     expect(screen.getByText(/Der Finder ist ausgeschaltet/)).toBeInTheDocument();
@@ -90,7 +115,7 @@ describe('Klick-Prototyp', () => {
   it('übernimmt eine neue Stärke aus dem Steckbrief in die Vorschau', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(nav().getByRole('link', { name: /Profil/ }));
+    await allow(user, /Im Verzeichnis/);
     await user.type(screen.getByLabelText(/Dabei helfe ich gern/), 'Satzungen lesen');
     await user.click(screen.getByRole('button', { name: 'Hinzufügen' }));
     expect(screen.getByRole('region', { name: /So sehen dich andere/ })).toHaveTextContent('Satzungen lesen');

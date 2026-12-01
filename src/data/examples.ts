@@ -27,13 +27,12 @@ export const me: Member = {
   organisationId: 'org-a',
   topics: ['soziale-gerechtigkeit', 'demokratie', 'ehrenamt'],
   strengths: ['Moderation', 'Förderanträge schreiben'],
-  place: POTSDAM,
-  consents: [
-    { purpose: 'directory', grantedAt: '2026-11-12T16:00:00Z' },
-    { purpose: 'matching', grantedAt: '2026-11-12T16:00:00Z' },
-    { purpose: 'location', grantedAt: '2026-11-12T16:00:00Z' },
-  ],
+  // Alles ist zunächst aus: keine Einwilligung, deshalb auch kein gespeicherter Ort.
+  consents: [],
 };
+
+/** Ort des Beispielprofils, den der Prototyp beim Einschalten von „Ort“ einträgt. */
+export const myExamplePlace = POTSDAM;
 
 export const requests: EngagementRequest[] = [
   {
