@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- GitHub-Aktionen der Prüfung und Veröffentlichung auf aktuelle Versionen gehoben, keine Warnung zu Node 20 mehr (#8)
 - Neues Modul „Partnerinstanzen“ als Attrappe für die Verwaltung: Partner einladen, Freigaben und Moderation je Partner, Token erzeugen und widerrufen (#9, Entscheidung 0007)
 - Wer die Einwilligung „Ort“ widerruft, dessen gespeicherter Ort wird sofort gelöscht (#1)
 - Steckbrief „Dabei helfe ich gern“ im Profil, sichtbar nur mit Einwilligung für das Verzeichnis
