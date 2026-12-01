@@ -7,7 +7,7 @@ Ziel: Es fließen keine Daten ab, und niemand greift unerlaubt zu. Sicherheit wi
 | Maßnahme | Wie gesichert |
 |---|---|
 | Keine Anfragen an fremde Server: keine Schriften, Skripte, Bilder, Karten, Analysewerkzeuge | `tests/no-external-requests.test.ts` durchsucht den Quelltext |
-| Content-Security-Policy: nur eigene Quellen, keine Netzwerkverbindungen (`connect-src 'none'`), keine Formularziele | in `index.html`, vom selben Test geprüft |
+| Content-Security-Policy: nur eigene Quellen, keine Netzwerkverbindungen (`connect-src 'none'`), keine Formularziele | in `index.html`, vom selben Test geprüft. Nur der Entwicklungsserver erlaubt `connect-src 'self'` für das automatische Neuladen (`vite.config.ts`); der Build bleibt unverändert |
 | Kein Referrer nach außen | `index.html` |
 | Themes können nichts von außen nachladen | `validateTheme()` lehnt `url(…)`, `@import` und Adressen ab |
 | Keine echten Daten, keine Speicherung | Beispieldaten sind erfunden; der Prototyp hält alles nur im Arbeitsspeicher |
