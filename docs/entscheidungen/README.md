@@ -10,3 +10,4 @@ Jede Grundsatzentscheidung steht in einer kurzen Datei. Eine Entscheidung mit de
 | [0004](0004-sprache.md) | Deutsch für Texte, Englisch für Bezeichner | Vorschlag |
 | [0005](0005-anpassung-ueber-konfiguration.md) | Anpassung über Konfigurationsdateien | Vorschlag |
 | [0006](0006-backend.md) | Backend und Betrieb | offen |
+| [0007](0007-foederation.md) | Föderation zwischen Instanzen | Vorschlag |
