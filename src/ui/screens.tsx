@@ -10,7 +10,7 @@ import {
 import { applyDecision, distanceKm, matchRequest, rankRequests } from '../domain/matching';
 import { exportMemberData, grant, hasConsent, publicView, withdraw } from '../domain/privacy';
 import { addPartner, confirmPartner, issueToken, revokeToken, tokenStatus, toggleScope } from '../domain/federation';
-import { groupByRing } from '../domain/radar';
+import { blipAngle, groupByRing } from '../domain/radar';
 import type { Partnership, Purpose, Ring, Scope } from '../domain/types';
 import type { Ctx } from './App';
 
@@ -177,7 +177,7 @@ export function Finder({ member, decisions, setDecisions, t, go }: Ctx) {
               ))}
             </ul>
           )}
-          <p className="muted small">Noch {queue.length} Vorschläge offen. Wer ablehnt, bleibt unsichtbar: Niemand sieht ein „Kein Match“.</p>
+          <p className="muted small">Noch {queue.length} {queue.length === 1 ? 'Vorschlag' : 'Vorschläge'} offen. Wer ablehnt, bleibt unsichtbar: Niemand sieht ein „Kein Match“.</p>
         </aside>
       </div>
     </Page>
@@ -212,7 +212,7 @@ export function Radar({ instance }: Ctx) {
           <line x1="160" y1="160" x2="160" y2="4" className="sweep" />
           {numbered.flatMap(({ ring, items }, ri) =>
             items.map(({ o, n: num }, i) => {
-              const angle = ((i + 0.5) / items.length) * Math.PI * 2 + ri * 0.7;
+              const angle = blipAngle(i, items.length, ri);
               const x = 160 + Math.cos(angle) * RING_RADIUS[ring] * (ring === 'own' ? 0.75 : 0.88);
               const y = 160 + Math.sin(angle) * RING_RADIUS[ring] * (ring === 'own' ? 0.75 : 0.88);
               return (

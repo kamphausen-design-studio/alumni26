@@ -75,7 +75,7 @@ body { margin: 0; }
 @media (max-width: 820px) {
   .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "nav" "main"; padding: 16px; }
   .brand { padding-bottom: 12px; }
-  .nav { flex-direction: row; overflow-x: auto; padding-bottom: 12px; margin-bottom: 8px; }
+  .nav { flex-direction: row; overflow-x: auto; padding-bottom: 12px; margin-bottom: 8px; scrollbar-color: var(--a26-border) transparent; }
   .nav a { white-space: nowrap; }
 }
 

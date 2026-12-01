@@ -95,6 +95,7 @@ Zwecke: `directory` (Verzeichnis), `matching` (Abgleich), `location` (Ort), `new
 |---|---|---|
 | `ringOf(opportunity, instance)` | Möglichkeit, Instanz | `'own'`, `'partner'` oder `'third'` |
 | `groupByRing(opportunities, instance)` | Möglichkeiten, Instanz | Möglichkeiten je Ring |
+| `blipAngle(i, n, ringIndex)` | Platz im Ring, Anzahl, Ring | Winkel des Punkts; kein Punkt liegt auf der gestrichelten Linie |
 
 ### `src/domain/federation.ts` (Tests: `tests/federation.test.ts`)
 

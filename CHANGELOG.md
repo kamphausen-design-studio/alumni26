@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Kleinigkeiten behoben: „1 Vorschlag“ in der Einzahl, kein Radar-Punkt mehr auf der gestrichelten Linie, Scrollbalken der Bereichsleiste in Theme-Farben, Beispieldaten nur aus den drei Beispielorganisationen (#6)
 - Entwicklungsserver lädt nach Änderungen wieder automatisch neu; der Prototyp hat ein Favicon (#7)
 - GitHub-Aktionen der Prüfung und Veröffentlichung auf aktuelle Versionen gehoben, keine Warnung zu Node 20 mehr (#8)
 - Neues Modul „Partnerinstanzen“ als Attrappe für die Verwaltung: Partner einladen, Freigaben und Moderation je Partner, Token erzeugen und widerrufen (#9, Entscheidung 0007)

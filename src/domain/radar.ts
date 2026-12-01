@@ -12,3 +12,15 @@ export function groupByRing(opportunities: Opportunity[], instance: InstanceConf
   for (const o of opportunities) grouped[ringOf(o, instance)].push(o);
   return grouped;
 }
+
+/** Freier Winkel (Bogenmaß) beiderseits der gestrichelten Linie, die senkrecht nach oben zeigt. */
+export const SWEEP_GAP = 0.45;
+
+/**
+ * Winkel des i-ten von n Punkten eines Rings (0 = innen). Die Ringe sind gegeneinander versetzt,
+ * und kein Punkt liegt auf der gestrichelten Linie.
+ */
+export function blipAngle(i: number, n: number, ringIndex: number): number {
+  const frac = ((i + 0.5) / n + ringIndex * 0.11) % 1;
+  return -Math.PI / 2 + SWEEP_GAP + frac * (2 * Math.PI - 2 * SWEEP_GAP);
+}
