@@ -28,6 +28,17 @@ describe('Einwilligungen', () => {
     ]);
   });
 
+  it('löschen beim Widerruf von „location“ den gespeicherten Ort sofort', () => {
+    const withdrawn = withdraw(grant(base, 'location', '2026-11-30T09:00:00Z'), 'location', '2026-12-01T09:00:00Z');
+    expect(withdrawn.place).toBeUndefined();
+    expect(JSON.stringify(exportMemberData(withdrawn, '2026-12-01T10:00:00Z'))).not.toContain('52.52');
+  });
+
+  it('lassen den Ort beim Widerruf anderer Zwecke unberührt', () => {
+    const withdrawn = withdraw(grant(base, 'newsletter', '2026-11-30T09:00:00Z'), 'newsletter', '2026-12-01T09:00:00Z');
+    expect(withdrawn.place).toEqual(base.place);
+  });
+
   it('lassen sich nach einem Widerruf neu erteilen', () => {
     const again = grant(
       withdraw(grant(base, 'matching', '2026-01-01T00:00:00Z'), 'matching', '2026-02-01T00:00:00Z'),

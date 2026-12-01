@@ -72,7 +72,7 @@ Alle Funktionen sind rein: Sie verändern ihre Eingaben nicht und greifen weder 
 |---|---|---|
 | `hasConsent(member, purpose)` | Mitglied, Zweck | gilt aktuell eine Einwilligung? |
 | `grant(member, purpose, now)` | Mitglied, Zweck, Zeitstempel | Mitglied mit neuer Einwilligung |
-| `withdraw(member, purpose, now)` | Mitglied, Zweck, Zeitstempel | Mitglied mit widerrufener Einwilligung; der Nachweis bleibt |
+| `withdraw(member, purpose, now)` | Mitglied, Zweck, Zeitstempel | Mitglied mit widerrufener Einwilligung; der Nachweis bleibt. Beim Zweck `location` wird der gespeicherte Ort sofort gelöscht |
 | `publicView(member)` | Mitglied | was andere sehen (Name, Themen, Steckbrief, ggf. Ortsname), oder `null`. Nie E-Mail-Adresse oder Koordinaten, nie Zähler oder Ranglisten |
 | `exportMemberData(member, now)` | Mitglied, Zeitstempel | alle gespeicherten Daten als JSON |
 

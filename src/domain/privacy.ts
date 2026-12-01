@@ -12,10 +12,14 @@ export function grant(member: Member, purpose: Purpose, now: string): Member {
   return { ...member, consents: [...member.consents, consent] };
 }
 
-/** Widerruft eine Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO). */
+/**
+ * Widerruft eine Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).
+ * Beim Widerruf von „location“ wird der Ort sofort gelöscht (siehe docs/datenschutz.md).
+ */
 export function withdraw(member: Member, purpose: Purpose, now: string): Member {
+  const { place, ...rest } = member;
   return {
-    ...member,
+    ...(purpose === 'location' ? rest : member),
     consents: member.consents.map((c) =>
       c.purpose === purpose && !c.withdrawnAt ? { ...c, withdrawnAt: now } : c,
     ),

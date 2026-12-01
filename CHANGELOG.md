@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Wer die Einwilligung „Ort“ widerruft, dessen gespeicherter Ort wird sofort gelöscht (#1)
 - Steckbrief „Dabei helfe ich gern“ im Profil, sichtbar nur mit Einwilligung für das Verzeichnis
 - Treffen um die Formate kollegiale Fallberatung und Dialogabend ergänzt
 - Leitlinien für die Oberfläche aus der Resonanzrunde des Workshops festgehalten
