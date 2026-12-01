@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { instances, themes } from '../config';
-import { examplePartners, me as initialMe } from '../data/examples';
+import { examplePartners, me as initialMe, type HelpCall } from '../data/examples';
 import { enabledModules } from '../domain/instance';
 import { createTerms, type TermFn } from '../domain/terms';
 import { themeToCssVars } from '../domain/theme';
@@ -28,6 +28,12 @@ export interface Ctx {
   setDecisions: (d: Record<string, Decision>) => void;
   partners: Partnership[];
   setPartners: (p: Partnership[]) => void;
+  meetupSignups: string[];
+  setMeetupSignups: (ids: string[]) => void;
+  projectSupport: string[];
+  setProjectSupport: (ids: string[]) => void;
+  myQuestions: HelpCall[];
+  setMyQuestions: (q: HelpCall[]) => void;
   go: (r: Route) => void;
   nav: Array<{ route: Route; label: string }>;
 }
@@ -41,6 +47,10 @@ export function App() {
   const [route, setRoute] = useState<Route>(readRoute);
   const [member, setMember] = useState<Member>(initialMe);
   const [decisions, setDecisions] = useState<Record<string, Decision>>({});
+  // Alles, was die Person tut, liegt hier, damit die Auskunft im Profil es vollständig zeigt (#2).
+  const [meetupSignups, setMeetupSignups] = useState<string[]>([]);
+  const [projectSupport, setProjectSupport] = useState<string[]>([]);
+  const [myQuestions, setMyQuestions] = useState<HelpCall[]>([]);
   const [partnersByInstance, setPartnersByInstance] = useState<Record<string, Partnership[]>>({});
   const partners =
     partnersByInstance[instance.id] ??
@@ -77,7 +87,24 @@ export function App() {
     setRoute(r);
   };
 
-  const ctx: Ctx = { instance, t, member, setMember, decisions, setDecisions, partners, setPartners, go, nav };
+  const ctx: Ctx = {
+    instance,
+    t,
+    member,
+    setMember,
+    decisions,
+    setDecisions,
+    partners,
+    setPartners,
+    meetupSignups,
+    setMeetupSignups,
+    projectSupport,
+    setProjectSupport,
+    myQuestions,
+    setMyQuestions,
+    go,
+    nav,
+  };
 
   return (
     <div className="a26" style={themeToCssVars(theme) as CSSProperties}>

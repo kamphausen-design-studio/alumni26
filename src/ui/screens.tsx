@@ -257,13 +257,13 @@ export function Radar({ instance }: Ctx) {
 
 /* ---------- Hilfe-Ruf ---------- */
 
-export function Help({ t }: Ctx) {
-  const [calls, setCalls] = useState(initialHelpCalls);
+export function Help({ t, myQuestions, setMyQuestions }: Ctx) {
+  const calls = [...myQuestions, ...initialHelpCalls];
   const [text, setText] = useState('');
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!text.trim()) return;
-    setCalls([{ id: `h${calls.length + 1}`, from: 'Du', question: text.trim(), topic: 'ehrenamt', answers: 0, open: true }, ...calls]);
+    setMyQuestions([{ id: `h-me-${myQuestions.length + 1}`, from: 'Du', question: text.trim(), topic: 'ehrenamt', answers: 0, open: true }, ...myQuestions]);
     setText('');
   };
   return (
@@ -301,8 +301,7 @@ export function Help({ t }: Ctx) {
 
 /* ---------- Treffen ---------- */
 
-export function Meetups({ t }: Ctx) {
-  const [joined, setJoined] = useState<string[]>([]);
+export function Meetups({ t, meetupSignups: joined, setMeetupSignups: setJoined }: Ctx) {
   const toggle = (id: string) => setJoined(joined.includes(id) ? joined.filter((j) => j !== id) : [...joined, id]);
   return (
     <Page
@@ -338,8 +337,7 @@ export function Meetups({ t }: Ctx) {
 
 /* ---------- Projektwerkstatt ---------- */
 
-export function Workshop({ t }: Ctx) {
-  const [support, setSupport] = useState<string[]>([]);
+export function Workshop({ t, projectSupport: support, setProjectSupport: setSupport }: Ctx) {
   const stages = ['Idee', 'Team gesucht', 'In Umsetzung'] as const;
   return (
     <Page
@@ -578,7 +576,7 @@ const PURPOSES: Array<{ purpose: Purpose; label: string; text: string }> = [
   { purpose: 'newsletter', label: 'Newsletter per E-Mail', text: 'Höchstens einmal im Monat, nur zu deinen Themen. Jederzeit abbestellbar.' },
 ];
 
-export function Profile({ member, setMember }: Ctx) {
+export function Profile({ member, setMember, decisions, meetupSignups, projectSupport, myQuestions }: Ctx) {
   const [showExport, setShowExport] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [strength, setStrength] = useState('');
@@ -685,7 +683,16 @@ export function Profile({ member, setMember }: Ctx) {
               <button type="button" className="btn ghost" onClick={() => setShowExport(!showExport)}>
                 {showExport ? 'Auskunft schließen' : 'Alle gespeicherten Daten anzeigen'}
               </button>
-              {showExport && <pre className="export">{exportMemberData(member, now())}</pre>}
+              {showExport && (
+                <pre className="export">
+                  {exportMemberData(member, now(), {
+                    finderAnswers: decisions,
+                    meetupSignups,
+                    projectSupport,
+                    questions: myQuestions.map(({ id, question, topic }) => ({ id, question, topic })),
+                  })}
+                </pre>
+              )}
               {confirmDelete ? (
                 <div className="danger">
                   <p>

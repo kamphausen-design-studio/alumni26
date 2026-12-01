@@ -112,6 +112,25 @@ describe('Klick-Prototyp', () => {
     expect(within(screen.getByRole('listitem', { name: 'Testverein' })).getByText(new RegExp(`…${token.slice(-4)}`))).toBeInTheDocument();
   });
 
+  it('nimmt Anmeldungen, Unterstützungen und eigene Fragen in die Auskunft auf', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(nav().getByRole('link', { name: /Treffen/ }));
+    await user.click(screen.getAllByRole('button', { name: 'Anmelden' })[0]);
+    await user.click(nav().getByRole('link', { name: /werkstatt/ }));
+    await user.click(screen.getAllByRole('button', { name: /Ich mache mit/ })[0]);
+    await user.click(nav().getByRole('link', { name: /Hilfe-Ruf/ }));
+    await user.type(screen.getByLabelText(/Wobei brauchst du Hilfe/), 'Wer kennt sich mit Satzungen aus?');
+    await user.click(screen.getByRole('button', { name: 'Frage stellen' }));
+
+    await user.click(nav().getByRole('link', { name: /Profil/ }));
+    await user.click(screen.getByRole('button', { name: /Alle gespeicherten Daten/ }));
+    const activity = JSON.parse(document.querySelector('pre.export')!.textContent!).activity;
+    expect(activity.meetupSignups).toHaveLength(1);
+    expect(activity.projectSupport).toHaveLength(1);
+    expect(activity.questions[0].question).toBe('Wer kennt sich mit Satzungen aus?');
+  });
+
   it('übernimmt eine neue Stärke aus dem Steckbrief in die Vorschau', async () => {
     const user = userEvent.setup();
     render(<App />);

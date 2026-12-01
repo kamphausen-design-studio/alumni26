@@ -35,6 +35,8 @@ Jedes Feld mit Personenbezug steht hier, bevor es im Code erscheint. Löschfrist
 | `consents` | Nachweis der Einwilligungen | rechtliche Verpflichtung zum Nachweis | nur das Mitglied und die Verwaltung | Frist nach Kontolöschung, von der Organisation festzulegen |
 | Antworten im Finder | Bereits Beantwortetes nicht erneut zeigen; bei „Match“ die andere Person informieren | Einwilligung „Abgleich“ | „Match“: beide Beteiligten; „Kein Match“: niemand | bei Widerruf oder mit dem Konto |
 | Anmeldungen zu Treffen | Platzvergabe | Nutzungsverhältnis | einladende Person, Verwaltung | nach dem Termin, Frist festzulegen |
+| Unterstützungen in der Projektwerkstatt | Mitstreiter:innen für ein Vorhaben finden | Nutzungsverhältnis (von Menschen zu prüfen) | Person, die das Vorhaben eingebracht hat; andere sehen nur die Anzahl | beim Zurückziehen oder mit dem Konto |
+| Eigene Fragen im Hilfe-Ruf (Text, Thema) | Hilfe aus dem Netzwerk bekommen | Nutzungsverhältnis (von Menschen zu prüfen) | andere Mitglieder | beim Löschen der Frage oder mit dem Konto, Frist festzulegen |
 
 Der Steckbrief ist ein Freitextfeld. Die Oberfläche weist darauf hin, dort nichts über Gesundheit, Religion, politische Haltung oder andere besonders geschützte Angaben (Art. 9) und nichts über Dritte einzutragen; dieser Hinweis fehlt im Prototyp noch.
 

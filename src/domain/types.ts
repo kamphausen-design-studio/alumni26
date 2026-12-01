@@ -55,6 +55,18 @@ export interface EngagementRequest {
 
 export type Decision = 'interested' | 'pass';
 
+/** Was eine Person im Netzwerk getan hat; gehört zur Auskunft (siehe docs/datenschutz.md). */
+export interface MemberActivity {
+  /** Antworten im Finder je Gesuch oder Angebot */
+  finderAnswers: Record<string, Decision>;
+  /** Treffen, zu denen die Person angemeldet ist */
+  meetupSignups: string[];
+  /** Vorhaben in der Projektwerkstatt, bei denen die Person mitmacht */
+  projectSupport: string[];
+  /** Eigene Fragen im Hilfe-Ruf */
+  questions: Array<{ id: string; question: string; topic: string }>;
+}
+
 export type Ring = 'own' | 'partner' | 'third';
 
 /** Ein Eintrag im Möglichkeiten-Radar. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { exportMemberData, grant, hasConsent, publicView, withdraw } from '../src/domain/privacy';
-import type { Member } from '../src/domain/types';
+import type { Member, MemberActivity } from '../src/domain/types';
 
 const base: Member = {
   id: 'm1',
@@ -31,7 +31,7 @@ describe('Einwilligungen', () => {
   it('löschen beim Widerruf von „location“ den gespeicherten Ort sofort', () => {
     const withdrawn = withdraw(grant(base, 'location', '2026-11-30T09:00:00Z'), 'location', '2026-12-01T09:00:00Z');
     expect(withdrawn.place).toBeUndefined();
-    expect(JSON.stringify(exportMemberData(withdrawn, '2026-12-01T10:00:00Z'))).not.toContain('52.52');
+    expect(JSON.stringify(exportMemberData(withdrawn, '2026-12-01T10:00:00Z', noActivity))).not.toContain('52.52');
   });
 
   it('lassen den Ort beim Widerruf anderer Zwecke unberührt', () => {
@@ -83,11 +83,24 @@ describe('publicView – was andere sehen', () => {
   });
 });
 
+const noActivity: MemberActivity = { finderAnswers: {}, meetupSignups: [], projectSupport: [], questions: [] };
+
 describe('exportMemberData – Auskunft und Datenübertragbarkeit', () => {
   it('enthält alle gespeicherten Angaben der Person in maschinenlesbarer Form', () => {
     const m = grant(base, 'directory', '2026-11-30T09:00:00Z');
-    const parsed = JSON.parse(exportMemberData(m, '2026-11-30T10:00:00Z'));
+    const parsed = JSON.parse(exportMemberData(m, '2026-11-30T10:00:00Z', noActivity));
     expect(parsed.exportedAt).toBe('2026-11-30T10:00:00Z');
     expect(parsed.member).toEqual(m);
+  });
+
+  it('enthält auch alles, was die Person getan hat: Finder-Antworten, Anmeldungen, Unterstützungen, Fragen', () => {
+    const activity: MemberActivity = {
+      finderAnswers: { r1: 'interested', r2: 'pass' },
+      meetupSignups: ['t1'],
+      projectSupport: ['w2'],
+      questions: [{ id: 'h9', question: 'Wer kennt sich mit Satzungen aus?', topic: 'ehrenamt' }],
+    };
+    const parsed = JSON.parse(exportMemberData(base, '2026-11-30T10:00:00Z', activity));
+    expect(parsed.activity).toEqual(activity);
   });
 });

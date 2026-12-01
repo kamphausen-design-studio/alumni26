@@ -1,4 +1,4 @@
-import type { Consent, Member, Purpose } from './types';
+import type { Consent, Member, MemberActivity, Purpose } from './types';
 
 /** Gilt für diesen Zweck aktuell eine Einwilligung? */
 export function hasConsent(member: Member, purpose: Purpose): boolean {
@@ -48,7 +48,10 @@ export function publicView(member: Member): PublicMember | null {
   return view;
 }
 
-/** Vollständige Auskunft in maschinenlesbarer Form (Art. 15 und 20 DSGVO). */
-export function exportMemberData(member: Member, now: string): string {
-  return JSON.stringify({ exportedAt: now, member }, null, 2);
+/**
+ * Vollständige Auskunft in maschinenlesbarer Form (Art. 15 und 20 DSGVO).
+ * `activity` ist Pflicht, damit niemand die Daten außerhalb des Profils vergisst.
+ */
+export function exportMemberData(member: Member, now: string, activity: MemberActivity): string {
+  return JSON.stringify({ exportedAt: now, member, activity }, null, 2);
 }
