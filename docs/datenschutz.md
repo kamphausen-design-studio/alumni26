@@ -31,6 +31,10 @@ Jedes Feld mit Personenbezug steht hier, bevor es im Code erscheint. Löschfrist
 | `organisationId` | Zuordnung zur Organisation | Nutzungsverhältnis | Verwaltung | mit dem Konto |
 | `topics` | Abgleich, Auswahl von Nachrichten | Einwilligung „Abgleich“ und „Verzeichnis“ | andere Mitglieder, nur mit Einwilligung „Verzeichnis“ | mit dem Konto oder bei Abwahl |
 | `strengths` (Steckbrief: „Dabei helfe ich gern“, freie Angaben) | Andere finden die passende Ansprechperson | Einwilligung „Verzeichnis“ | andere Mitglieder, nur mit Einwilligung | mit dem Konto oder beim Entfernen |
+| `lastName` | Vollständiger Name, wenn die Person das möchte | Einwilligung „Verzeichnis“ (von Menschen zu prüfen) | andere Mitglieder nur mit `showLastName`; sonst nur das Mitglied und die Verwaltung | mit dem Konto oder beim Leeren des Feldes |
+| `showLastName` | Wahl, ob andere den Nachnamen sehen; Voreinstellung aus | Einstellung der Person | nur das Mitglied | mit dem Konto |
+| `about` („Über mich“, freier Text, höchstens 240 Zeichen) | Sich anderen kurz vorstellen | Einwilligung „Verzeichnis“ | andere Mitglieder, nur mit Einwilligung | mit dem Konto oder beim Leeren |
+| `avatarSeed` (Zufallswert für den abstrakten Avatar) | Wiedererkennen ohne Foto | Einwilligung „Verzeichnis“ | andere sehen nur das daraus berechnete Bild | mit dem Konto |
 | `place` (Ortsname, Koordinaten des Ortes) | Entfernung im Finder | Einwilligung „Ort“ | andere sehen höchstens den Ortsnamen; Koordinaten nie | bei Widerruf sofort |
 | `consents` | Nachweis der Einwilligungen | rechtliche Verpflichtung zum Nachweis | nur das Mitglied und die Verwaltung | Frist nach Kontolöschung, von der Organisation festzulegen |
 | Antworten im Finder | Bereits Beantwortetes nicht erneut zeigen; bei „Match“ die andere Person informieren | Einwilligung „Abgleich“ | „Match“: beide Beteiligten; „Kein Match“: niemand | bei Widerruf oder mit dem Konto |
@@ -38,7 +42,9 @@ Jedes Feld mit Personenbezug steht hier, bevor es im Code erscheint. Löschfrist
 | Unterstützungen in der Projektwerkstatt | Mitstreiter:innen für ein Vorhaben finden | Nutzungsverhältnis (von Menschen zu prüfen) | Person, die das Vorhaben eingebracht hat; andere sehen nur die Anzahl | beim Zurückziehen oder mit dem Konto |
 | Eigene Fragen im Hilfe-Ruf (Text, Thema) | Hilfe aus dem Netzwerk bekommen | Nutzungsverhältnis (von Menschen zu prüfen) | andere Mitglieder | beim Löschen der Frage oder mit dem Konto, Frist festzulegen |
 
-Der Steckbrief ist ein Freitextfeld. Die Oberfläche weist darauf hin, dort nichts über Gesundheit, Religion, politische Haltung oder andere besonders geschützte Angaben (Art. 9) und nichts über Dritte einzutragen; dieser Hinweis fehlt im Prototyp noch.
+Steckbrief und „Über mich“ sind Freitextfelder. Die Oberfläche weist darauf hin, dort nichts über Gesundheit, Religion, politische Haltung oder andere besonders geschützte Angaben (Art. 9) und nichts über Dritte einzutragen; im Prototyp steht dieser Hinweis bisher nur bei „Über mich“.
+
+Ein hochgeladenes Profilbild gibt es noch nicht. Der Avatar ist ein aus einem Zufallswert berechnetes, abstraktes Bild ohne Personenbezug außer der Zuordnung zum Konto.
 
 Als Ort wird der Ortsname mit den Koordinaten der Ortsmitte gespeichert, keine Anschrift und kein Gerätestandort.
 

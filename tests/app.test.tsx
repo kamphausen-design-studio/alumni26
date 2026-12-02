@@ -131,6 +131,28 @@ describe('Klick-Prototyp', () => {
     expect(activity.questions[0].question).toBe('Wer kennt sich mit Satzungen aus?');
   });
 
+  it('zeigt Nachname, „Über mich“ und Avatar nur so, wie die Person es will', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await allow(user, /Im Verzeichnis/);
+    const preview = () => screen.getByRole('region', { name: /So sehen dich andere/ });
+
+    await user.type(screen.getByLabelText('Nachname'), 'Muster');
+    expect(preview()).not.toHaveTextContent('Muster');
+    await user.click(screen.getByRole('checkbox', { name: /Nachnamen zeigen/ }));
+    expect(preview()).toHaveTextContent('Muster');
+
+    await user.type(screen.getByLabelText('Über mich'), 'Ich organisiere gern Treffen.');
+    await user.tab();
+    expect(preview()).toHaveTextContent('Ich organisiere gern Treffen.');
+    expect(screen.getByText('29/240')).toBeInTheDocument();
+
+    const avatar = () => within(preview()).getByRole('img', { name: /Avatar/ }).innerHTML;
+    const before = avatar();
+    await user.click(screen.getByRole('button', { name: 'Anderes Bild' }));
+    expect(avatar()).not.toBe(before);
+  });
+
   it('übernimmt eine neue Stärke aus dem Steckbrief in die Vorschau', async () => {
     const user = userEvent.setup();
     render(<App />);

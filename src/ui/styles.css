@@ -232,3 +232,14 @@ body { margin: 0; }
 .inline input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 6px 10px; border-radius: var(--a26-radius);
   border: 1px solid var(--a26-border); background: var(--a26-background); color: var(--a26-text); }
 .inline input::placeholder { color: var(--a26-muted); }
+
+/* Über mich und Avatar */
+.avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; border: 1px solid var(--a26-border); }
+.preview-head { display: flex; gap: 12px; align-items: center; }
+.preview-head .avatar { width: 48px; height: 48px; }
+.about { display: flex; gap: 16px; align-items: flex-start; }
+.avatar-pick { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.about-fields { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.about-fields p { margin: 0; }
+.profile-main > label { font-weight: 650; }
+.profile-main > textarea, .about-fields input[type="text"] { font: inherit; padding: 8px 10px; border: 1px solid var(--a26-border); border-radius: var(--a26-radius); background: var(--a26-background); color: var(--a26-text); }

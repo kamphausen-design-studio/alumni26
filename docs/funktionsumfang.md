@@ -49,6 +49,8 @@ Attrappe zum Vorschlag in Entscheidung 0007. Es wird nichts versendet.
 
 ### Profil und Datenschutz (immer vorhanden)
 
+- Mein Profil: abstrakter Avatar (neu würfelbar, Platzhalter für ein späteres Profilbild), Vorname, optional Nachname. Andere sehen den Nachnamen nur, wenn „Nachnamen zeigen“ eingeschaltet ist; Voreinstellung ist nur der Vorname.
+- „Über mich“: kurze Beschreibung, höchstens 240 Zeichen, mit Zähler und Hinweis auf besonders geschützte Angaben.
 - Steckbrief „Dabei helfe ich gern“ in eigenen Worten pflegen.
 - Einwilligungen je Zweck erteilen und widerrufen, mit Datum. Das Beispielprofil im Prototyp startet ohne Einwilligungen und ohne Ort; beim Einschalten von „Ort“ trägt der Prototyp einen Beispielort ein.
 - Vorschau „So sehen dich andere“.
@@ -84,7 +86,8 @@ Alle Funktionen sind rein: Sie verändern ihre Eingaben nicht und greifen weder 
 | `hasConsent(member, purpose)` | Mitglied, Zweck | gilt aktuell eine Einwilligung? |
 | `grant(member, purpose, now)` | Mitglied, Zweck, Zeitstempel | Mitglied mit neuer Einwilligung |
 | `withdraw(member, purpose, now)` | Mitglied, Zweck, Zeitstempel | Mitglied mit widerrufener Einwilligung; der Nachweis bleibt. Beim Zweck `location` wird der gespeicherte Ort sofort gelöscht |
-| `publicView(member)` | Mitglied | was andere sehen (Name, Themen, Steckbrief, ggf. Ortsname), oder `null`. Nie E-Mail-Adresse oder Koordinaten, nie Zähler oder Ranglisten |
+| `publicView(member)` | Mitglied | was andere sehen (Vorname, Nachname nur mit `showLastName`, Avatar, „Über mich“, Themen, Steckbrief, ggf. Ortsname), oder `null`. Nie E-Mail-Adresse oder Koordinaten, nie Zähler oder Ranglisten |
+| `setAbout(member, text)` | Mitglied, Text | „Über mich“ ohne Leerraum am Rand, höchstens 240 Zeichen (`ABOUT_MAX`); leer entfernt das Feld |
 | `exportMemberData(member, now, activity)` | Mitglied, Zeitstempel, Aktivität (Finder-Antworten, Anmeldungen, Unterstützungen, eigene Fragen) | alle gespeicherten Daten als JSON |
 
 Zwecke: `directory` (Verzeichnis), `matching` (Abgleich), `location` (Ort), `newsletter`.
@@ -96,6 +99,12 @@ Zwecke: `directory` (Verzeichnis), `matching` (Abgleich), `location` (Ort), `new
 | `ringOf(opportunity, instance)` | Möglichkeit, Instanz | `'own'`, `'partner'` oder `'third'` |
 | `groupByRing(opportunities, instance)` | Möglichkeiten, Instanz | Möglichkeiten je Ring |
 | `blipAngle(i, n, ringIndex)` | Platz im Ring, Anzahl, Ring | Winkel des Punkts; kein Punkt liegt auf der gestrichelten Linie |
+
+### `src/domain/avatar.ts` (Tests: `tests/avatar.test.ts`)
+
+| Funktion | Eingabe | Ergebnis |
+|---|---|---|
+| `avatarShapes(seed)` | Zufallswert | Hintergrund und zwei bis drei Formen in Theme-Farben, für denselben Wert immer gleich |
 
 ### `src/domain/federation.ts` (Tests: `tests/federation.test.ts`)
 

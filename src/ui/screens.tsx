@@ -9,7 +9,8 @@ import {
   workshopIdeas,
 } from '../data/examples';
 import { applyDecision, distanceKm, matchRequest, rankRequests } from '../domain/matching';
-import { exportMemberData, grant, hasConsent, publicView, withdraw } from '../domain/privacy';
+import { ABOUT_MAX, exportMemberData, grant, hasConsent, publicView, setAbout, withdraw } from '../domain/privacy';
+import { avatarShapes } from '../domain/avatar';
 import { addPartner, confirmPartner, issueToken, revokeToken, tokenStatus, toggleScope } from '../domain/federation';
 import { blipAngle, groupByRing } from '../domain/radar';
 import type { Partnership, Purpose, Ring, Scope } from '../domain/types';
@@ -31,6 +32,27 @@ function Page({ title, lead, children }: { title: string; lead: string; children
 }
 
 const Chip = ({ children }: { children: ReactNode }) => <span className="chip">{children}</span>;
+
+/** Abstrakter Avatar als Platzhalter für ein Profilbild, in den Farben des Themes. */
+function Avatar({ seed, name }: { seed: string; name: string }) {
+  const { background, shapes } = avatarShapes(seed);
+  const fill = (c: string) => ({ fill: `var(--a26-${c})` });
+  return (
+    <svg className="avatar" viewBox="0 0 100 100" role="img" aria-label={`Avatar von ${name}`}>
+      <rect width="100" height="100" style={fill(background)} />
+      {shapes.map((sh, i) => {
+        const r = sh.size / 2;
+        const transform = `rotate(${sh.rotate} ${sh.x} ${sh.y})`;
+        if (sh.kind === 'circle') return <circle key={i} cx={sh.x} cy={sh.y} r={r} style={fill(sh.color)} />;
+        if (sh.kind === 'square')
+          return <rect key={i} x={sh.x - r} y={sh.y - r} width={sh.size} height={sh.size} transform={transform} style={fill(sh.color)} />;
+        return <polygon key={i} points={`${sh.x},${sh.y - r} ${sh.x + r},${sh.y + r} ${sh.x - r},${sh.y + r}`} transform={transform} style={fill(sh.color)} />;
+      })}
+    </svg>
+  );
+}
+
+const newSeed = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
 
 /* ---------- Start ---------- */
 
@@ -570,7 +592,7 @@ export function Partners({ t, partners, setPartners }: Ctx) {
 /* ---------- Profil und Datenschutz ---------- */
 
 const PURPOSES: Array<{ purpose: Purpose; label: string; text: string }> = [
-  { purpose: 'directory', label: 'Im Verzeichnis erscheinen', text: 'Andere sehen deinen Anzeigenamen, deine Themen und deinen Steckbrief. Ohne Haken bist du für andere unsichtbar.' },
+  { purpose: 'directory', label: 'Im Verzeichnis erscheinen', text: 'Andere sehen deinen Namen, dein Bild, „Über mich“, deine Themen und deinen Steckbrief. Ohne Haken bist du für andere unsichtbar.' },
   { purpose: 'matching', label: 'Finder: Vorschläge erhalten', text: 'Deine Themen werden mit Gesuchen und Angeboten abgeglichen. Der Abgleich läuft automatisch, entschieden wird nichts ohne dich.' },
   { purpose: 'location', label: 'Meinen Ort verwenden', text: 'Dein Ort dient dazu, Entfernungen zu berechnen. Andere sehen höchstens den Ortsnamen, nie eine Adresse.' },
   { purpose: 'newsletter', label: 'Newsletter per E-Mail', text: 'Höchstens einmal im Monat, nur zu deinen Themen. Jederzeit abbestellbar.' },
@@ -587,6 +609,7 @@ export function Profile({ member, setMember, decisions, meetupSignups, projectSu
     setMember({ ...member, strengths: [...member.strengths, value] });
     setStrength('');
   };
+  const [about, setAboutDraft] = useState(member.about ?? '');
   const view = publicView(member);
   const now = () => new Date().toISOString();
 
@@ -594,6 +617,54 @@ export function Profile({ member, setMember, decisions, meetupSignups, projectSu
     <Page title="Profil und Datenschutz" lead="Alles ist zunächst aus. Du schaltest ein, was du möchtest, und kannst es jederzeit wieder ausschalten.">
       <div className="profile">
         <section className="profile-main">
+          <h2>Mein Profil</h2>
+          <div className="about">
+            <div className="avatar-pick">
+              <Avatar seed={member.avatarSeed ?? member.id} name={member.displayName} />
+              <button type="button" className="btn ghost small" onClick={() => setMember({ ...member, avatarSeed: newSeed() })}>
+                Anderes Bild
+              </button>
+            </div>
+            <div className="about-fields">
+              <p>
+                <span className="muted small">Vorname</span>
+                <br />
+                <strong>{member.displayName}</strong>
+              </p>
+              <label htmlFor="profile-lastname">Nachname</label>
+              <input
+                id="profile-lastname"
+                type="text"
+                maxLength={60}
+                value={member.lastName ?? ''}
+                onChange={(e) => setMember({ ...member, lastName: e.target.value })}
+              />
+              <label className="check">
+                <input
+                  id="profile-show-lastname"
+                  type="checkbox"
+                  checked={!!member.showLastName}
+                  onChange={() => setMember({ ...member, showLastName: !member.showLastName })}
+                />
+                Nachnamen zeigen
+              </label>
+              <p className="muted small">Ohne Haken sehen andere nur deinen Vornamen.</p>
+            </div>
+          </div>
+          <label htmlFor="profile-about">Über mich</label>
+          <textarea
+            id="profile-about"
+            rows={3}
+            maxLength={ABOUT_MAX}
+            value={about}
+            onChange={(e) => setAboutDraft(e.target.value)}
+            onBlur={() => setMember(setAbout(member, about))}
+            placeholder="Ein, zwei Sätze, was dich bewegt"
+          />
+          <p className="muted small">
+            <span>{about.length}/{ABOUT_MAX}</span> · Bitte nichts über Gesundheit, Religion, politische Haltung oder über andere Menschen.
+          </p>
+
           <h2>Mein Steckbrief</h2>
           <form className="strengths" onSubmit={addStrength}>
             <label htmlFor="profile-strength">Dabei helfe ich gern</label>
@@ -667,7 +738,11 @@ export function Profile({ member, setMember, decisions, meetupSignups, projectSu
             <h2>So sehen dich andere</h2>
             {view ? (
               <>
-                <p className="card-title">{view.displayName}</p>
+                <div className="preview-head">
+                  <Avatar seed={view.avatarSeed} name={view.displayName} />
+                  <p className="card-title">{view.displayName}</p>
+                </div>
+                {view.about && <p>{view.about}</p>}
                 <p>{view.topics.map((id) => topicLabels[id]).join(', ') || 'Keine Themen gewählt'}</p>
                 {view.strengths.length > 0 && <p>Hilft gern bei: {view.strengths.join(', ')}</p>}
                 <p className="muted">{view.placeName ? `Ort: ${view.placeName}` : 'Ort nicht sichtbar'}</p>

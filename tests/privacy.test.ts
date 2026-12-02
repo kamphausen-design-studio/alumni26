@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { exportMemberData, grant, hasConsent, publicView, withdraw } from '../src/domain/privacy';
+import { ABOUT_MAX, exportMemberData, grant, hasConsent, publicView, setAbout, withdraw } from '../src/domain/privacy';
 import type { Member, MemberActivity } from '../src/domain/types';
 
 const base: Member = {
@@ -62,17 +62,28 @@ describe('publicView – was andere sehen', () => {
 
   it('zeigt mit „directory“ Name, Themen und Stärken, aber keinen Ort', () => {
     const view = publicView(grant(base, 'directory', '2026-11-30T09:00:00Z'));
-    expect(view).toEqual({ id: 'm1', displayName: 'Anna', topics: ['demokratie'], strengths: ['Moderation'] });
+    expect(view).toEqual({ id: 'm1', displayName: 'Anna', avatarSeed: 'm1', topics: ['demokratie'], strengths: ['Moderation'] });
   });
 
   it('zeigt den Ort nur als Ortsnamen und nur mit „location“', () => {
     const m = grant(grant(base, 'directory', '2026-11-30T09:00:00Z'), 'location', '2026-11-30T09:00:00Z');
-    expect(publicView(m)).toEqual({ id: 'm1', displayName: 'Anna', topics: ['demokratie'], strengths: ['Moderation'], placeName: 'Berlin' });
+    expect(publicView(m)).toEqual({ id: 'm1', displayName: 'Anna', avatarSeed: 'm1', topics: ['demokratie'], strengths: ['Moderation'], placeName: 'Berlin' });
   });
 
   it('zeigt nur, was die Person selbst über sich schreibt: keine Zähler, keine Ranglisten', () => {
     const view = publicView(grant(base, 'directory', '2026-11-30T09:00:00Z'))!;
-    expect(Object.keys(view).sort()).toEqual(['displayName', 'id', 'strengths', 'topics']);
+    expect(Object.keys(view).sort()).toEqual(['avatarSeed', 'displayName', 'id', 'strengths', 'topics']);
+  });
+
+  it('zeigt den Nachnamen nur, wenn die Person ihn ausdrücklich zeigen will', () => {
+    const m = grant({ ...base, lastName: 'Muster' }, 'directory', '2026-11-30T09:00:00Z');
+    expect(publicView(m)!.displayName).toBe('Anna');
+    expect(publicView({ ...m, showLastName: true })!.displayName).toBe('Anna Muster');
+  });
+
+  it('zeigt die Beschreibung „Über mich“ und den gewählten Avatar', () => {
+    const m = grant({ ...base, about: 'Ich organisiere gern.', avatarSeed: 'x7' }, 'directory', '2026-11-30T09:00:00Z');
+    expect(publicView(m)).toMatchObject({ about: 'Ich organisiere gern.', avatarSeed: 'x7' });
   });
 
   it('gibt niemals E-Mail-Adresse oder Koordinaten heraus', () => {
@@ -84,6 +95,18 @@ describe('publicView – was andere sehen', () => {
 });
 
 const noActivity: MemberActivity = { finderAnswers: {}, meetupSignups: [], projectSupport: [], questions: [] };
+
+describe('setAbout – Beschreibung „Über mich“', () => {
+  it('kürzt Leerraum und begrenzt auf 240 Zeichen', () => {
+    expect(ABOUT_MAX).toBe(240);
+    expect(setAbout(base, '  Hallo  ').about).toBe('Hallo');
+    expect(setAbout(base, 'x'.repeat(300)).about).toHaveLength(240);
+  });
+
+  it('entfernt die Beschreibung, wenn sie leer ist', () => {
+    expect(setAbout({ ...base, about: 'alt' }, '   ')).not.toHaveProperty('about');
+  });
+});
 
 describe('exportMemberData – Auskunft und Datenübertragbarkeit', () => {
   it('enthält alle gespeicherten Angaben der Person in maschinenlesbarer Form', () => {

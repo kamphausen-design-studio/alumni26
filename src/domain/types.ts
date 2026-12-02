@@ -30,6 +30,13 @@ export interface Member {
   topics: string[];
   /** Steckbrief: wobei die Person gern hilft, in eigenen Worten */
   strengths: string[];
+  /** Nachname; erscheint nur mit `showLastName` (Voreinstellung: nur Vorname) */
+  lastName?: string;
+  showLastName?: boolean;
+  /** „Über mich“: kurze Beschreibung in eigenen Worten, höchstens 240 Zeichen */
+  about?: string;
+  /** Zufallswert für den abstrakten Avatar; fehlt er, dient die id */
+  avatarSeed?: string;
   place?: Place;
   consents: Consent[];
 }
