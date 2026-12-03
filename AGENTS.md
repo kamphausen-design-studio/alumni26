@@ -12,7 +12,7 @@ Tests, Wächter, die Content-Security-Policy und die Typprüfung werden niemals 
 
 ## 2. Datenschutz
 
-- **Keine echten Personendaten im Repository.** Nicht im Code, nicht in Beispieldaten, nicht in Tests, Issues, Screenshots oder Commit-Nachrichten. Beispielpersonen sind erfunden und tragen nur Vornamen; E-Mail-Adressen enden auf `example.org`.
+- **Keine echten Personendaten im Repository.** Nicht im Code, nicht in Beispieldaten, nicht in Tests, Issues, Screenshots oder Commit-Nachrichten. Beispielpersonen sind erfunden und tragen nur Vornamen; wo ein Nachname Pflicht ist, steht der Platzhalter „Muster“; E-Mail-Adressen enden auf `example.org`.
 - **Keine echten Personendaten in KI-Werkzeugen.** Wer mit einer KI an Alumni26 arbeitet, gibt ihr keine Mitgliederlisten, Exporte oder Nachrichten echter Personen.
 - **Jedes neue Datenfeld braucht einen Eintrag** im Verzeichnis in `docs/datenschutz.md`: Zweck, Rechtsgrundlage, wer es sieht, wann es gelöscht wird. Ohne Eintrag kein Feld.
 - **Voreinstellung ist „aus“.** Sichtbarkeit, Abgleich, Ortsnutzung und E-Mails beginnen ausgeschaltet und werden nur durch eine Einwilligung für genau diesen Zweck eingeschaltet.
