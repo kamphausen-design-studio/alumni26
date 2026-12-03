@@ -5,6 +5,7 @@ import type { Member, MemberActivity } from '../src/domain/types';
 const base: Member = {
   id: 'm1',
   displayName: 'Anna',
+  lastName: 'Muster',
   email: 'anna@example.org',
   organisationId: 'org-a',
   topics: ['demokratie'],
@@ -76,8 +77,9 @@ describe('publicView – was andere sehen', () => {
   });
 
   it('zeigt den Nachnamen nur, wenn die Person ihn ausdrücklich zeigen will', () => {
-    const m = grant({ ...base, lastName: 'Muster' }, 'directory', '2026-11-30T09:00:00Z');
+    const m = grant(base, 'directory', '2026-11-30T09:00:00Z');
     expect(publicView(m)!.displayName).toBe('Anna');
+    expect(JSON.stringify(publicView(m))).not.toContain('Muster');
     expect(publicView({ ...m, showLastName: true })!.displayName).toBe('Anna Muster');
   });
 

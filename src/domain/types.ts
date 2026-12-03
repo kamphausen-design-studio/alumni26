@@ -30,8 +30,8 @@ export interface Member {
   topics: string[];
   /** Steckbrief: wobei die Person gern hilft, in eigenen Worten */
   strengths: string[];
-  /** Nachname; erscheint nur mit `showLastName` (Voreinstellung: nur Vorname) */
-  lastName?: string;
+  /** Pflicht bei der Anmeldung, zur Nachvollziehbarkeit; andere sehen ihn nur mit `showLastName` */
+  lastName: string;
   showLastName?: boolean;
   /** „Über mich“: kurze Beschreibung in eigenen Worten, höchstens 240 Zeichen */
   about?: string;

@@ -2,7 +2,7 @@
 
 ## Unveröffentlicht
 
-- Profil um abstrakten Avatar, optionalen Nachnamen (sichtbar nur auf Wunsch) und „Über mich“ mit höchstens 240 Zeichen erweitert
+- Profil um abstrakten Avatar, vollen Namen (Nachname Pflicht, für andere sichtbar nur auf Wunsch) und „Über mich“ mit höchstens 240 Zeichen erweitert
 - Die Auskunft „Alle gespeicherten Daten“ enthält jetzt auch Antworten im Finder, Anmeldungen, Unterstützungen und eigene Fragen (#2)
 - Das Beispielprofil startet ohne Einwilligungen und ohne Ort, passend zu „Alles ist zunächst aus“ (#3)
 - Kleinigkeiten behoben: „1 Vorschlag“ in der Einzahl, kein Radar-Punkt mehr auf der gestrichelten Linie, Scrollbalken der Bereichsleiste in Theme-Farben, Beispieldaten nur aus den drei Beispielorganisationen (#6)

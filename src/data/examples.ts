@@ -22,7 +22,8 @@ export const topicLabels: Record<string, string> = {
 
 export const me: Member = {
   id: 'm-me',
-  displayName: 'Du (Beispielprofil)',
+  displayName: 'Alex',
+  lastName: 'Muster',
   email: 'du@example.org',
   organisationId: 'org-a',
   topics: ['soziale-gerechtigkeit', 'demokratie', 'ehrenamt'],

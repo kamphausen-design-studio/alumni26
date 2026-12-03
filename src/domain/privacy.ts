@@ -45,7 +45,7 @@ export interface PublicMember {
  */
 export function publicView(member: Member): PublicMember | null {
   if (!hasConsent(member, 'directory')) return null;
-  const lastName = member.showLastName ? member.lastName?.trim() : '';
+  const lastName = member.showLastName ? member.lastName.trim() : '';
   const displayName = lastName ? `${member.displayName} ${lastName}` : member.displayName;
   const view: PublicMember = { id: member.id, displayName, avatarSeed: member.avatarSeed ?? member.id, topics: [...member.topics], strengths: [...member.strengths] };
   if (member.about) view.about = member.about;

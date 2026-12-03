@@ -137,7 +137,7 @@ describe('Klick-Prototyp', () => {
     await allow(user, /Im Verzeichnis/);
     const preview = () => screen.getByRole('region', { name: /So sehen dich andere/ });
 
-    await user.type(screen.getByLabelText('Nachname'), 'Muster');
+    expect(screen.getByText('Alex Muster')).toBeInTheDocument();
     expect(preview()).not.toHaveTextContent('Muster');
     await user.click(screen.getByRole('checkbox', { name: /Nachnamen zeigen/ }));
     expect(preview()).toHaveTextContent('Muster');

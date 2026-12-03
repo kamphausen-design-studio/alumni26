@@ -31,7 +31,7 @@ Jedes Feld mit Personenbezug steht hier, bevor es im Code erscheint. Löschfrist
 | `organisationId` | Zuordnung zur Organisation | Nutzungsverhältnis | Verwaltung | mit dem Konto |
 | `topics` | Abgleich, Auswahl von Nachrichten | Einwilligung „Abgleich“ und „Verzeichnis“ | andere Mitglieder, nur mit Einwilligung „Verzeichnis“ | mit dem Konto oder bei Abwahl |
 | `strengths` (Steckbrief: „Dabei helfe ich gern“, freie Angaben) | Andere finden die passende Ansprechperson | Einwilligung „Verzeichnis“ | andere Mitglieder, nur mit Einwilligung | mit dem Konto oder beim Entfernen |
-| `lastName` | Vollständiger Name, wenn die Person das möchte | Einwilligung „Verzeichnis“ (von Menschen zu prüfen) | andere Mitglieder nur mit `showLastName`; sonst nur das Mitglied und die Verwaltung | mit dem Konto oder beim Leeren des Feldes |
+| `lastName` (Pflicht bei der Anmeldung) | Nachvollziehbarkeit, wer im Netzwerk teilnimmt | Nutzungsverhältnis (von Menschen zu prüfen) | das Mitglied und die Verwaltung immer; andere Mitglieder nur mit Einwilligung „Verzeichnis“ und `showLastName` | mit dem Konto |
 | `showLastName` | Wahl, ob andere den Nachnamen sehen; Voreinstellung aus | Einstellung der Person | nur das Mitglied | mit dem Konto |
 | `about` („Über mich“, freier Text, höchstens 240 Zeichen) | Sich anderen kurz vorstellen | Einwilligung „Verzeichnis“ | andere Mitglieder, nur mit Einwilligung | mit dem Konto oder beim Leeren |
 | `avatarSeed` (Zufallswert für den abstrakten Avatar) | Wiedererkennen ohne Foto | Einwilligung „Verzeichnis“ | andere sehen nur das daraus berechnete Bild | mit dem Konto |

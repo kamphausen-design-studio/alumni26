@@ -242,4 +242,4 @@ body { margin: 0; }
 .about-fields { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
 .about-fields p { margin: 0; }
 .profile-main > label { font-weight: 650; }
-.profile-main > textarea, .about-fields input[type="text"] { font: inherit; padding: 8px 10px; border: 1px solid var(--a26-border); border-radius: var(--a26-radius); background: var(--a26-background); color: var(--a26-text); }
+.profile-main > textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--a26-border); border-radius: var(--a26-radius); background: var(--a26-background); color: var(--a26-text); }

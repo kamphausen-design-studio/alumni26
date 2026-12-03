@@ -627,18 +627,11 @@ export function Profile({ member, setMember, decisions, meetupSignups, projectSu
             </div>
             <div className="about-fields">
               <p>
-                <span className="muted small">Vorname</span>
+                <span className="muted small">Dein Name, wie bei der Anmeldung angegeben</span>
                 <br />
-                <strong>{member.displayName}</strong>
+                <strong>{`${member.displayName} ${member.lastName}`}</strong>
               </p>
-              <label htmlFor="profile-lastname">Nachname</label>
-              <input
-                id="profile-lastname"
-                type="text"
-                maxLength={60}
-                value={member.lastName ?? ''}
-                onChange={(e) => setMember({ ...member, lastName: e.target.value })}
-              />
+              <p className="muted small">Den vollen Namen sieht die Verwaltung deiner Organisation immer.</p>
               <label className="check">
                 <input
                   id="profile-show-lastname"
@@ -648,7 +641,10 @@ export function Profile({ member, setMember, decisions, meetupSignups, projectSu
                 />
                 Nachnamen zeigen
               </label>
-              <p className="muted small">Ohne Haken sehen andere nur deinen Vornamen.</p>
+              <p className="muted small">
+                Ohne Haken sehen andere Mitglieder nur deinen Vornamen. Willst du gar nicht gefunden werden, lass unten
+                „Im Verzeichnis erscheinen“ aus.
+              </p>
             </div>
           </div>
           <label htmlFor="profile-about">Über mich</label>

@@ -11,6 +11,7 @@ const consent = (purpose: 'matching' | 'location') => ({ purpose, grantedAt: '20
 const me: Member = {
   id: 'm-me',
   displayName: 'Du',
+  lastName: 'Muster',
   email: 'du@example.org',
   organisationId: 'org-a',
   topics: ['soziale-gerechtigkeit', 'demokratie'],

@@ -49,7 +49,8 @@ Attrappe zum Vorschlag in Entscheidung 0007. Es wird nichts versendet.
 
 ### Profil und Datenschutz (immer vorhanden)
 
-- Mein Profil: abstrakter Avatar (neu würfelbar, Platzhalter für ein späteres Profilbild), Vorname, optional Nachname. Andere sehen den Nachnamen nur, wenn „Nachnamen zeigen“ eingeschaltet ist; Voreinstellung ist nur der Vorname.
+- Mein Profil: abstrakter Avatar (neu würfelbar, Platzhalter für ein späteres Profilbild) und der volle Name. Vor- und Nachname sind bei der Anmeldung Pflicht; die Verwaltung sieht immer den vollen Namen. Andere Mitglieder sehen den Nachnamen nur, wenn „Nachnamen zeigen“ eingeschaltet ist; Voreinstellung ist nur der Vorname.
+- Stille Teilnahme: Ohne Einwilligung „Verzeichnis“ (Voreinstellung) erscheint das Profil für andere gar nicht.
 - „Über mich“: kurze Beschreibung, höchstens 240 Zeichen, mit Zähler und Hinweis auf besonders geschützte Angaben.
 - Steckbrief „Dabei helfe ich gern“ in eigenen Worten pflegen.
 - Einwilligungen je Zweck erteilen und widerrufen, mit Datum. Das Beispielprofil im Prototyp startet ohne Einwilligungen und ohne Ort; beim Einschalten von „Ort“ trägt der Prototyp einen Beispielort ein.
